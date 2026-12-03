@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เปรียบเทียบการรีไฟแนนซ์สินเชื่อบ้าน 9 ธนาคาร (สูตรโครงงานคณิตศาสตร์)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Noto Sans Thai', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            navy900: '#0b1938',
+            navy800: '#102552',
+            navy700: '#173473',
+            gold400: '#f5b014',
+            gold500: '#e59f00',
+          },
+          boxShadow: {
+            card: '0 10px 30px -12px rgba(15, 23, 42, 0.08)',
+            darkcard: '0 18px 40px -16px rgba(11, 25, 56, 0.45)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans Thai', 'Inter', sans-serif;
+      background-color: #f3f5f9;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Custom scrollbar for subtle polish */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+
+    .bar-segment {
+      transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s ease, filter 0.2s ease;
+    }
+    .bar-column:hover .bar-segment {
+      filter: brightness(1.06);
+    }
+    .bar-column.selected-col {
+      background-color: rgba(23, 52, 115, 0.05);
+      border-radius: 16px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- Top Bar Notification Strip (Matching preview frame aesthetic) -->
+  <div class="w-full bg-white border-b border-slate-200 px-4 py-2 text-xs sm:text-sm text-slate-600 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2 truncate">
+      <span class="inline-block w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+      <span class="font-medium text-slate-700 truncate">เปรียบเทียบการรีไฟแนนซ์สินเชื่อบ้าน 9 ธนาคาร (สูตรโครงงานคณิตศาสตร์)</span>
+      <span id="topBarUpdatedDateBadge" class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full bg-blue-50 text-navy700 border border-blue-200 font-bold text-[11px] shrink-0">
+        อัปเดตข้อมูล: -
+      </span>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <button
+        id="resetLocalDataTopBtn"
+        type="button"
+        class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs transition cursor-pointer"
+        title="ล้างข้อมูลที่ปรับแก้ในเครื่องนี้ (Reset) และกลับสู่ค่าเริ่มต้น"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+        <span>ล้างข้อมูลในเครื่อง</span>
+      </button>
+      <button
+        id="toggleSettingsBtnTop"
+        type="button"
+        class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition cursor-pointer"
+        title="เปิด/ปิด แผงตั้งค่าอัตราดอกเบี้ยและค่าดำเนินการรายธนาคาร"
+      >
+        <svg class="w-3.5 h-3.5 text-navy700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span>ตั้งค่าข้อมูลธนาคาร</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <main class="w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-6 flex-1">
+
+    <!-- แถบสรุปสถานะการเก็บข้อมูลในเครื่อง (localStorage) และวันที่อัปเดตข้อมูล -->
+    <div id="storageStatusBanner" class="rounded-2xl bg-white border border-slate-200/90 px-4 py-3 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-navy900 text-amber-300 font-extrabold text-xs">
+          <span id="storageModeDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="storageModeLabel">ค่าเริ่มต้นของแอป</span>
+        </span>
+
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 font-bold text-xs">
+          <span>วันที่อัปเดตข้อมูล:</span>
+          <span id="bannerDataUpdatedDate" class="font-extrabold text-navy700">-</span>
+        </span>
+
+        <span id="storageExplanationText" class="text-slate-600 text-xs sm:text-[13px] leading-relaxed">
+          ข้อมูลที่ปรับแก้จะถูกเก็บไว้ในเบราว์เซอร์ของเครื่องผู้ใช้งานแต่ละคนแยกกัน (localStorage) โดยไม่กระทบเครื่องอื่น
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button
+          id="openSettingsFromBannerBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-xl bg-navy700 hover:bg-navy800 text-white font-bold text-xs transition cursor-pointer"
+        >
+          แก้ไขอัปเดตข้อมูล
+        </button>
+        <button
+          id="resetLocalDataBannerBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs shadow-sm transition cursor-pointer"
+        >
+          ล้างข้อมูลที่ปรับแก้ในเครื่องนี้ (Reset)
+        </button>
+      </div>
+    </div>
+
+    <!-- หมายเหตุแจ้งสถานะอัปเดตข้อมูลดอกเบี้ยและค่าดำเนินการ -->
+    <div class="rounded-2xl bg-amber-50/95 border border-amber-200/90 px-4 py-3 text-xs sm:text-sm text-amber-950 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 shadow-sm">
+      <div class="flex items-start gap-2.5">
+        <span class="mt-0.5 inline-flex items-center justify-center w-5 h-5 rounded-full bg-amber-400 text-slate-950 font-extrabold text-xs shrink-0">i</span>
+        <p class="leading-relaxed">
+          <span class="font-extrabold">หมายเหตุข้อมูลธนาคาร:</span> ข้อมูลดอกเบี้ยและค่าดำเนินการในเล่มโครงงานเป็นข้อมูลช่วงจัดทำเล่มและยังไม่ได้อัปเดตเรทล่าสุด คุณสามารถกดปุ่ม <strong>“ตั้งค่าข้อมูลธนาคาร”</strong> เพื่ออัปเดตดอกเบี้ยรายปี เงื่อนไขฟรีค่าธรรมเนียม และค่าใช้จ่ายเองได้ทันที (ระบบบันทึกอัตโนมัติในเบราว์เซอร์)
+        </p>
+      </div>
+      <button
+        id="openSettingsFromNoticeBtn"
+        type="button"
+        class="shrink-0 self-start sm:self-center px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs transition cursor-pointer"
+      >
+        อัปเดตข้อมูลธนาคาร
+      </button>
+    </div>
+
+    <!-- 1. ส่วนหัว (Hero Banner สีน้ำเงินเข้ม) -->
+    <header class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#0b1938] via-[#13295b] to-[#1a387a] text-white shadow-darkcard border border-blue-900/50">
+      <!-- Subtle decorative glow -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-amber-400/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 left-1/4 w-72 h-72 rounded-full bg-sky-400/10 blur-3xl"></div>
+
+      <div class="relative p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <!-- Left Hero Content -->
+        <div class="lg:col-span-7 space-y-3 sm:space-y-4">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-amber-300 text-xs sm:text-sm font-medium">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+            <span>โครงงานคณิตศาสตร์ · บูรณาการความรู้ทางคณิตศาสตร์ไปประยุกต์ใช้</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-snug text-white">
+            การศึกษาและเปรียบเทียบการรีไฟแนนซ์สินเชื่อบ้าน
+          </h1>
+
+          <p class="text-sm sm:text-base text-blue-100/90 leading-relaxed max-w-2xl">
+            เปรียบเทียบอัตราดอกเบี้ยและค่าดำเนินการรีไฟแนนซ์ 3 ปีแรก ของธนาคารพาณิชย์ทั้ง 9 ธนาคาร ตามเงื่อนไขวงเงินขั้นต่ำรายธนาคาร (น้อยกว่า 3,000,000 บาท) กรณีชำระค่าจดจำนอง 1%
+          </p>
+
+          <div class="pt-1 flex flex-wrap items-center gap-2 text-xs text-blue-200/80">
+            <span class="px-2.5 py-1 rounded-lg bg-white/10">อ้างอิงข้อมูลล่าสุด &amp; ปรับแก้ได้เอง</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/10">คำนวณลดต้นลดดอกรายปี (36 งวด)</span>
+            <span id="heroUpdatedDateTag" class="px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-300/30 text-amber-200 font-bold">
+              อัปเดตข้อมูล: -
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Summary Box -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-[#09142c]/80 backdrop-blur-md border border-white/15 p-5 sm:p-6 shadow-inner space-y-3.5">
+            <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+              <h2 class="text-sm sm:text-base font-bold text-amber-300 tracking-wide">
+                สรุปเงื่อนไขและตัวแปรหลัก:
+              </h2>
+              <span class="text-[11px] px-2 py-0.5 rounded-md bg-amber-400/15 text-amber-200 font-semibold">
+                9 ธนาคาร
+              </span>
+            </div>
+
+            <ul class="space-y-2.5 text-xs sm:text-sm text-blue-50">
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>
+                <div>
+                  <span class="text-blue-200/85">ระยะเวลาคำนวณ:</span>
+                  <span class="font-bold text-white ml-1">3 ปีแรก (ลดต้นลดดอกรายปี)</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>
+                <div>
+                  <span class="text-blue-200/85">วงเงินกู้ (P):</span>
+                  <span class="font-bold text-white ml-1">ขั้นต่ำตามธนาคาร - น้อยกว่า 3 ล้านบาท</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>
+                <div>
+                  <span class="text-blue-200/85">ค่าใช้จ่ายรวม:</span>
+                  <span class="font-extrabold text-amber-300 ml-1 tracking-wide">H + 0.05%P + 1%P + E + F</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Gold Accent Line -->
+      <div class="h-1.5 w-full bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-300"></div>
+    </header>
+
+    <!-- 2. ส่วนที่ 1: โบรชัวร์กราฟเปรียบเทียบภาพรวม 9 ธนาคาร (3 ปีแรก) -->
+    <section aria-labelledby="section1-title" class="rounded-3xl bg-white shadow-card border border-slate-200/80 p-4 sm:p-6 lg:p-8 space-y-6">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-100 pb-5">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-navy700 text-white text-sm font-extrabold shadow-sm">
+              1
+            </span>
+            <h2 id="section1-title" class="text-lg sm:text-xl lg:text-2xl font-extrabold text-slate-900">
+              โบรชัวร์กราฟเปรียบเทียบภาพรวม 9 ธนาคาร (3 ปีแรก)
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 pl-0 sm:pl-9.5">
+            สำรวจความแตกต่างของดอกเบี้ยและค่าดำเนินการแต่ละธนาคารก่อนตัดสินใจ ·
+            <span class="text-navy700 font-semibold">คลิกที่แท่งกราฟเพื่อดูเงื่อนไขเฉพาะตัวของธนาคารนั้น</span>
+          </p>
+        </div>
+
+        <!-- Mode & Base Principal Controls -->
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <!-- Mode Toggle -->
+          <div class="inline-flex rounded-2xl bg-slate-100 p-1 border border-slate-200/80" role="group" aria-label="โหมดการแสดงผลกราฟ">
+            <button
+              id="modeTotalBtn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-navy700 text-white shadow-sm"
+            >
+              ค่าใช้จ่ายรีไฟแนนซ์รวม 3 ปี
+            </button>
+            <button
+              id="modeInterestBtn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:text-slate-900"
+            >
+              ดอกเบี้ยรวม 3 ปี (H)
+            </button>
+          </div>
+
+          <!-- Base Principal Buttons -->
+          <div class="inline-flex items-center gap-1 rounded-2xl bg-amber-50/90 border border-amber-200/90 px-2.5 py-1">
+            <span class="text-xs font-bold text-amber-900 mr-1">ฐานเงินต้น (P):</span>
+            <button
+              type="button"
+              data-preset-p="1000000"
+              class="preset-p-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer bg-amber-500 text-white shadow-sm"
+            >
+              1.0 ล้าน
+            </button>
+            <button
+              type="button"
+              data-preset-p="2000000"
+              class="preset-p-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer text-amber-900 hover:bg-amber-200/70"
+            >
+              2.0 ล้าน
+            </button>
+            <button
+              type="button"
+              data-preset-p="2800000"
+              class="preset-p-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer text-amber-900 hover:bg-amber-200/70"
+            >
+              2.8 ล้าน
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart + Dark Bank Summary Card Grid -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+        <!-- Left: Stacked Bar Chart Card (7 cols) -->
+        <div class="xl:col-span-7 rounded-2xl bg-slate-50/70 border border-slate-200/80 p-4 sm:p-5 flex flex-col justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 id="chartDynamicTitle" class="text-sm sm:text-base font-extrabold text-slate-800">
+                ค่าใช้จ่ายรีไฟแนนซ์รวม 3 ปี (ฐานเงินต้น 1,000,000 บาท · ผ่อน 10,000 บ./เดือน)
+              </h3>
+              <span class="inline-block mt-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-100 text-navy700">
+                กดที่แท่งกราฟเพื่อดูเงื่อนไข
+              </span>
+            </div>
+            <div id="chartActiveBadge" class="text-xs font-bold text-slate-500 bg-white px-3 py-1.5 rounded-xl border border-slate-200">
+              กำลังเลือก: <span id="chartSelectedBankLabel" class="text-navy700">ธนาคารกรุงไทย (KTB)</span>
+            </div>
+          </div>
+
+          <!-- Chart Plot Area with Y-Axis & 9 Bars -->
+          <div class="relative bg-white rounded-2xl border border-slate-200/70 p-3 sm:p-4">
+            <!-- Floating Tooltip / Detail Popover when clicking bar -->
+            <div
+              id="barDetailBanner"
+              class="mb-3 rounded-xl bg-navy900 text-white px-3.5 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2 shadow-sm"
+            >
+              <div id="barDetailText" class="leading-relaxed">
+                คลิกแท่งกราฟใดก็ได้เพื่อดูรายละเอียดดอกเบี้ยปี 1–3 และค่าดำเนินการของธนาคารนั้น
+              </div>
+              <span class="text-amber-300 font-bold shrink-0">อัปเดตอัตโนมัติ</span>
+            </div>
+
+            <div class="flex items-stretch gap-2 sm:gap-3">
+              <!-- Y-Axis Labels -->
+              <div
+                id="yAxisContainer"
+                class="w-16 sm:w-20 shrink-0 flex flex-col justify-between text-right pr-2 text-[11px] sm:text-xs font-semibold text-slate-400 select-none"
+                style="height: 250px;"
+              >
+                <!-- Populated via JS -->
+              </div>
+
+              <!-- Bars Container (Horizontal scroll only on very narrow phones) -->
+              <div class="flex-1 overflow-x-auto pb-1">
+                <div class="min-w-[540px] sm:min-w-0">
+                  <!-- Grid lines + 9 Columns -->
+                  <div class="relative border-b border-slate-300" style="height: 250px;">
+                    <!-- Horizontal Grid Lines -->
+                    <div id="gridLinesLayer" class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+                      <!-- Populated via JS -->
+                    </div>
+
+                    <!-- 9 Bar Columns -->
+                    <div id="barsContainer" class="relative z-10 h-full grid grid-cols-9 gap-1.5 sm:gap-2.5 items-end px-1">
+                      <!-- Populated via JS -->
+                    </div>
+                  </div>
+
+                  <!-- X-Axis Bank Names -->
+                  <div id="xAxisContainer" class="grid grid-cols-9 gap-1 sm:gap-2 pt-2.5 px-1">
+                    <!-- Populated via JS -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs font-semibold text-slate-600">
+              <div class="flex items-center gap-2">
+                <span class="w-3.5 h-3.5 rounded-sm bg-amber-500 inline-block"></span>
+                <span>ดอกเบี้ยรวม 3 ปี (H)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-3.5 h-3.5 rounded-sm bg-slate-300 inline-block"></span>
+                <span>ค่าดำเนินการ (1%P + 0.05%P + E + F)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart Footnotes -->
+          <div class="mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-[11px] sm:text-xs text-slate-500 px-1">
+            <span>* คำนวณตามสูตรลดต้นลดดอกรายปี (A = 1% ของเงินต้น/เดือน)</span>
+            <span>เรียงตามลำดับธนาคารในเล่มโครงงาน (1–9)</span>
+          </div>
+        </div>
+
+        <!-- Right: Selected Bank Dark Summary Card (5 cols) -->
+        <div class="xl:col-span-5">
+          <div class="h-full rounded-2xl bg-gradient-to-b from-[#0b1938] via-[#0e2047] to-[#09142c] text-white p-5 sm:p-6 shadow-darkcard border border-blue-900/60 flex flex-col justify-between space-y-4">
+            <div class="space-y-4">
+              <!-- Top Bank Identity + Rank Pill -->
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div
+                    id="showcaseBankBadge"
+                    class="w-12 h-12 rounded-2xl flex items-center justify-center font-extrabold text-sm sm:text-base shadow-md shrink-0 bg-sky-500 text-white"
+                  >
+                    KTB
+                  </div>
+                  <div>
+                    <p class="text-[11px] font-medium text-blue-200/80">ข้อมูลเฉพาะของธนาคารที่เลือกดู</p>
+                    <h3 id="showcaseBankName" class="text-lg sm:text-xl font-extrabold text-white leading-tight">
+                      ธนาคารกรุงไทย (KTB)
+                    </h3>
+                  </div>
+                </div>
+
+                <span
+                  id="showcaseRankPill"
+                  class="shrink-0 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-xs font-extrabold"
+                >
+                  ประหยัดอันดับ 1 / 9
+                </span>
+              </div>
+
+              <!-- Minimum Loan Row -->
+              <div class="rounded-xl bg-white/5 border border-white/10 px-4 py-2.5 flex items-center justify-between text-xs sm:text-sm">
+                <span class="text-blue-200/85">วงเงินกู้รีไฟแนนซ์ขั้นต่ำ:</span>
+                <span id="showcaseMinLoan" class="font-extrabold text-amber-300">
+                  500,000 บาท (&lt; 3,000,000 บ.)
+                </span>
+              </div>
+
+              <!-- 3-Year Interest Rates -->
+              <div class="rounded-xl bg-white/5 border border-white/10 p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-bold text-blue-100">อัตราดอกเบี้ย 3 ปีแรก</span>
+                  <span id="showcaseAvgRate" class="font-extrabold text-amber-300">เฉลี่ย 2.44%/ปี</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-center">
+                  <div class="rounded-xl bg-[#071024]/90 border border-white/10 py-2 px-1.5">
+                    <div class="text-[11px] text-blue-200/75">ปีที่ 1 (I₁)</div>
+                    <div id="showcaseRate1" class="text-sm sm:text-base font-extrabold text-white mt-0.5">1.33%</div>
+                  </div>
+                  <div class="rounded-xl bg-[#071024]/90 border border-white/10 py-2 px-1.5">
+                    <div class="text-[11px] text-blue-200/75">ปีที่ 2 (I₂)</div>
+                    <div id="showcaseRate2" class="text-sm sm:text-base font-extrabold text-white mt-0.5">2.58%</div>
+                  </div>
+                  <div class="rounded-xl bg-[#071024]/90 border border-white/10 py-2 px-1.5">
+                    <div class="text-[11px] text-blue-200/75">ปีที่ 3 (I₃)</div>
+                    <div id="showcaseRate3" class="text-sm sm:text-base font-extrabold text-white mt-0.5">3.41%</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bank Processing Fee Conditions -->
+              <div class="rounded-xl bg-white/5 border border-white/10 p-3.5 space-y-2 text-xs sm:text-[13px]">
+                <div class="font-bold text-blue-100 border-b border-white/10 pb-1.5">
+                  เงื่อนไขค่าดำเนินการของธนาคาร:
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-blue-200/85">· ค่าประเมินหลักทรัพย์ (E):</span>
+                  <span id="showcaseEvalFee" class="font-bold text-emerald-300 text-right">ฟรี (0 บาท)</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-blue-200/85">· ค่าประกันอัคคีภัย 3 ปี (F):</span>
+                  <span id="showcaseFireFee" class="font-bold text-white text-right">1,000 บ./ล้าน/ปี (3 ปี)</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-blue-200/85">· ค่าอากรแสตมป์ (0.05%P):</span>
+                  <span id="showcaseStampFee" class="font-bold text-white text-right">0.05% ของเงินกู้</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-blue-200/85">· ค่าจดจำนอง (1%P):</span>
+                  <span id="showcaseMortgageFee" class="font-bold text-amber-300 text-right">1% ของเงินกู้</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Total + CTA Button -->
+            <div class="space-y-3 pt-1">
+              <div class="rounded-xl bg-[#071024] border border-amber-400/30 px-4 py-3 flex items-center justify-between gap-3">
+                <div class="text-xs space-y-0.5">
+                  <div class="text-blue-200/80">ค่าใช้จ่ายรีไฟแนนซ์รวม 3 ปี</div>
+                  <div id="showcaseSubInterest" class="text-amber-200/90 font-semibold">
+                    ดอกเบี้ยรวม 63,502.58 บ.
+                  </div>
+                </div>
+                <div id="showcaseTotalCost" class="text-xl sm:text-2xl font-extrabold text-amber-400 text-right">
+                  77,002.58 บ.
+                </div>
+              </div>
+
+              <button
+                id="jumpToCalculatorBtn"
+                type="button"
+                class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 transition cursor-pointer flex items-center justify-center gap-2"
+              >
+                <span>เลือกคำนวณธนาคารนี้ด้านล่าง ↓</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ส่วนที่ 2: คำนวณค่าใช้จ่ายรีไฟแนนซ์ 3 ปี ตามสูตรโครงงาน -->
+    <section id="calculatorSection" aria-labelledby="section2-title" class="rounded-3xl bg-white shadow-card border border-slate-200/80 p-4 sm:p-6 lg:p-8 space-y-6">
+      <!-- Section Header -->
+      <div class="border-b border-slate-100 pb-4 space-y-1">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-navy700 text-white text-sm font-extrabold shadow-sm">
+            2
+          </span>
+          <h2 id="section2-title" class="text-lg sm:text-xl lg:text-2xl font-extrabold text-slate-900">
+            คำนวณค่าใช้จ่ายรีไฟแนนซ์ 3 ปี ตามสูตรโครงงาน
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 pl-0 sm:pl-9.5">
+          เลือกธนาคารจากทั้ง 9 ธนาคาร ระบุเงินต้นคงเหลือ (P) และยอดผ่อนต่อเดือน (A) ระบบจะตรวจสอบวงเงินขั้นต่ำและคำนวณตามสูตรของโครงงานทันที
+        </p>
+      </div>
+
+      <!-- 2-Column Calculator Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left Column: Inputs (5 cols) -->
+        <div class="lg:col-span-5 space-y-5">
+          <!-- Step 1: Select Bank (1-9) -->
+          <div class="space-y-2.5">
+            <label class="block text-sm font-extrabold text-slate-800">
+              1. เลือกธนาคารที่ต้องการคำนวณ (9 ธนาคารตามเล่มโครงงาน)
+            </label>
+            <div id="bankSelectorList" class="space-y-2">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+          <!-- Step 2: Principal P -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="principalInput" class="text-sm font-extrabold text-slate-800">
+                2. เงินต้นคงเหลือ (P) (บาท)
+              </label>
+              <span id="bankMinBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-navy700 border border-blue-200">
+                ขั้นต่ำ: 500,000 บ.
+              </span>
+            </div>
+
+            <div class="relative flex items-center">
+              <input
+                id="principalInput"
+                type="number"
+                min="0"
+                step="10000"
+                value="1000000"
+                class="w-full rounded-2xl border-2 border-slate-200 focus:border-navy700 focus:ring-0 px-4 py-3 text-lg font-extrabold text-slate-900 bg-white pr-14 transition"
+              />
+              <span class="absolute right-4 text-sm font-bold text-slate-400">บาท</span>
+            </div>
+
+            <!-- Quick Principal Buttons -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+              <button
+                type="button"
+                data-quick-p="500000"
+                class="quick-p-btn py-2 px-2 rounded-xl border border-slate-200 hover:border-navy700 hover:bg-blue-50/60 text-xs font-bold text-slate-700 transition cursor-pointer"
+              >
+                500,000
+              </button>
+              <button
+                type="button"
+                data-quick-p="1000000"
+                class="quick-p-btn py-2 px-2 rounded-xl border border-navy700 bg-blue-50 text-xs font-extrabold text-navy700 transition cursor-pointer"
+              >
+                1,000,000
+              </button>
+              <button
+                type="button"
+                data-quick-p="2000000"
+                class="quick-p-btn py-2 px-2 rounded-xl border border-slate-200 hover:border-navy700 hover:bg-blue-50/60 text-xs font-bold text-slate-700 transition cursor-pointer"
+              >
+                2,000,000
+              </button>
+              <button
+                type="button"
+                data-quick-p="2900000"
+                class="quick-p-btn py-2 px-2 rounded-xl border border-slate-200 hover:border-navy700 hover:bg-blue-50/60 text-xs font-bold text-slate-700 transition cursor-pointer"
+              >
+                2,900,000
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3: Monthly Payment A -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="paymentInput" class="text-sm font-extrabold text-slate-800">
+                3. ยอดผ่อนชำระต่อเดือน (A) (บาท)
+              </label>
+              <button
+                id="resetStandardPaymentBtn"
+                type="button"
+                class="text-xs font-bold text-navy700 hover:text-amber-600 underline underline-offset-2 transition cursor-pointer"
+              >
+                ตั้งค่ามาตรฐาน (1% ของเงินต้น)
+              </button>
+            </div>
+
+            <div class="relative flex items-center">
+              <input
+                id="paymentInput"
+                type="number"
+                min="0"
+                step="500"
+                value="10000"
+                class="w-full rounded-2xl border-2 border-slate-200 focus:border-navy700 focus:ring-0 px-4 py-3 text-lg font-extrabold text-slate-900 bg-white pr-20 transition"
+              />
+              <span class="absolute right-4 text-xs sm:text-sm font-bold text-slate-400">บาท/เดือน</span>
+            </div>
+
+            <p class="text-[11px] sm:text-xs text-slate-500 leading-relaxed">
+              * ระบบตั้งค่าเริ่มต้นให้ A = 1% ของเงินต้นคงเหลืออัตโนมัติ (เช่น เงินต้น 1,000,000 ผ่อน 10,000 บ./เดือน) และสามารถปรับแก้เองได้
+            </p>
+          </div>
+
+          <!-- Status Box (Green when eligible, Amber/Red warning when out of range) -->
+          <div
+            id="eligibilityStatusBox"
+            class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 flex items-start gap-3 text-emerald-900"
+          >
+            <div id="eligibilityIcon" class="w-6 h-6 rounded-lg bg-emerald-500 text-white flex items-center justify-center shrink-0 mt-0.5 font-extrabold text-xs">
+              ✓
+            </div>
+            <p id="eligibilityText" class="text-xs sm:text-sm font-semibold leading-relaxed">
+              เข้าเงื่อนไข ธนาคารกรุงไทย (KTB) (วงเงินขั้นต่ำ 500,000 บ. และน้อยกว่า 3 ล้านบาท) คำนวณตามสูตรลดต้นลดดอก 3 ปีเรียบร้อย
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Column: Dark Formula Result Card (7 cols) -->
+        <div class="lg:col-span-7">
+          <div class="rounded-3xl bg-gradient-to-b from-[#0b1938] via-[#0d1f45] to-[#081228] text-white p-5 sm:p-7 shadow-darkcard border border-blue-900/60 space-y-5">
+            <!-- Header Row -->
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-white/10 pb-3.5">
+              <div>
+                <p class="text-xs text-blue-200/75 font-medium">ผลการคำนวณตามสูตรโครงงาน</p>
+                <h3 id="calcBankTitle" class="text-xl sm:text-2xl font-extrabold text-white">
+                  ธนาคารกรุงไทย (KTB)
+                </h3>
+              </div>
+
+              <div class="text-left sm:text-right space-y-1">
+                <div class="text-[11px] text-blue-200/75">อันดับความประหยัด (จาก 9 ธนาคาร)</div>
+                <span
+                  id="calcRankBadge"
+                  class="inline-block px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-xs font-extrabold"
+                >
+                  ประหยัดอันดับ 1 จาก 9 ธนาคารที่กู้วงเงินนี้ได้
+                </span>
+              </div>
+            </div>
+
+            <!-- Hero Total Cost Box -->
+            <div class="rounded-2xl bg-[#060e20]/90 border border-amber-400/35 p-4 sm:p-5 space-y-3">
+              <div class="text-xs sm:text-sm font-semibold text-amber-200/90">
+                ค่าใช้จ่ายในการรีไฟแนนซ์ 3 ปีทั้งหมด
+                <span class="text-amber-300 font-bold">(H + 0.05%P + 1%P + E + F)</span>
+              </div>
+
+              <div class="flex items-baseline gap-2">
+                <span id="calcGrandTotal" class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-amber-400 tracking-tight">
+                  77,002.58
+                </span>
+                <span class="text-base sm:text-lg font-bold text-amber-200/90">บาท</span>
+              </div>
+
+              <div class="pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                <div class="text-blue-100">
+                  · ดอกเบี้ยรวม 3 ปี (H):
+                  <span id="calcTotalInterestSub" class="font-extrabold text-white">63,502.58 บาท</span>
+                </div>
+                <div class="text-emerald-300 font-semibold">
+                  · ค่าดำเนินการรวม 3 ปี:
+                  <span id="calcTotalFeesSub" class="font-extrabold">13,500.00 บาท</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 1. รายละเอียดดอกเบี้ยลดต้นลดดอก 3 ปีแรก (H = H1 + H2 + H3) -->
+            <div class="space-y-2.5">
+              <h4 class="text-xs sm:text-sm font-bold text-blue-100">
+                1. รายละเอียดดอกเบี้ยลดต้นลดดอก 3 ปีแรก (H = H₁ + H₂ + H₃)
+              </h4>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <!-- Year 1 -->
+                <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5 space-y-1">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-bold text-blue-200">ปีที่ 1 (H₁)</span>
+                    <span id="y1RateLabel" class="font-extrabold text-sky-300">1.33%</span>
+                  </div>
+                  <div id="y1InterestVal" class="text-base sm:text-lg font-extrabold text-white">
+                    13,300.00 บ.
+                  </div>
+                  <div id="y1BaseVal" class="text-[11px] text-blue-200/70">
+                    ฐานต้น: 1,000,000 บ.
+                  </div>
+                </div>
+
+                <!-- Year 2 -->
+                <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5 space-y-1">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-bold text-blue-200">ปีที่ 2 (H₂)</span>
+                    <span id="y2RateLabel" class="font-extrabold text-sky-300">2.58%</span>
+                  </div>
+                  <div id="y2InterestVal" class="text-base sm:text-lg font-extrabold text-white">
+                    23,047.14 บ.
+                  </div>
+                  <div id="y2BaseVal" class="text-[11px] text-blue-200/70">
+                    ฐานต้น: 893,300 บ.
+                  </div>
+                </div>
+
+                <!-- Year 3 -->
+                <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5 space-y-1">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-bold text-blue-200">ปีที่ 3 (H₃)</span>
+                    <span id="y3RateLabel" class="font-extrabold text-sky-300">3.41%</span>
+                  </div>
+                  <div id="y3InterestVal" class="text-base sm:text-lg font-extrabold text-white">
+                    27,155.44 บ.
+                  </div>
+                  <div id="y3BaseVal" class="text-[11px] text-blue-200/70">
+                    ฐานต้น: 796,347 บ.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. รายละเอียดค่าดำเนินการเฉพาะของธนาคารที่เลือก -->
+            <div class="space-y-2.5">
+              <h4 class="text-xs sm:text-sm font-bold text-blue-100">
+                2. รายละเอียดค่าดำเนินการเฉพาะของธนาคารที่เลือก
+              </h4>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div class="rounded-2xl bg-white/5 border border-white/10 p-3 space-y-1">
+                  <div class="text-[11px] text-blue-200/80 leading-tight">ค่าจดจำนอง (1%P)</div>
+                  <div id="feeMortgageVal" class="text-sm sm:text-base font-extrabold text-amber-300">
+                    10,000.00 บ.
+                  </div>
+                </div>
+
+                <div class="rounded-2xl bg-white/5 border border-white/10 p-3 space-y-1">
+                  <div class="text-[11px] text-blue-200/80 leading-tight">ค่าอากรแสตมป์ (0.05%P)</div>
+                  <div id="feeStampVal" class="text-sm sm:text-base font-extrabold text-white">
+                    500.00 บ.
+                  </div>
+                </div>
+
+                <div class="rounded-2xl bg-white/5 border border-white/10 p-3 space-y-1">
+                  <div class="text-[11px] text-blue-200/80 leading-tight">ค่าประเมิน (E)</div>
+                  <div id="feeEvalVal" class="text-sm sm:text-base font-extrabold text-emerald-300">
+                    0.00 บ. (ฟรี)
+                  </div>
+                </div>
+
+                <div class="rounded-2xl bg-white/5 border border-white/10 p-3 space-y-1">
+                  <div class="text-[11px] text-blue-200/80 leading-tight">ประกันอัคคีภัย (F)</div>
+                  <div id="feeFireVal" class="text-sm sm:text-base font-extrabold text-white">
+                    3,000.00 บ.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Formula Substitution Box -->
+            <div class="rounded-2xl bg-[#060e20]/85 border border-white/10 p-3.5 sm:p-4 space-y-1.5">
+              <div class="flex items-center gap-2 text-xs font-extrabold text-amber-300">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+                <span>การแทนค่าในสูตรคณิตศาสตร์ของโครงงาน:</span>
+              </div>
+              <p id="formulaSubstitutionText" class="text-xs sm:text-[13px] text-blue-100 font-mono leading-relaxed break-words">
+                ค่าใช้จ่ายรวม = 63,502.58 (H) + 500.00 (อากร) + 10,000.00 (จดจำนอง 1%) + 0.00 (ประเมิน E) + 3,000.00 (อัคคีภัย F) = 77,002.58 บาท
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- แผงตั้งค่าข้อมูลธนาคาร (ปรับแก้ไขดอกเบี้ยและค่าดำเนินการของแต่ละธนาคารได้ทันที) -->
+    <section id="bankSettingsPanel" class="hidden rounded-3xl bg-white shadow-card border-2 border-navy700/20 p-4 sm:p-6 lg:p-8 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-4">
+        <div>
+          <span class="inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 mb-1">
+            แผงจัดการ/อัปเดตข้อมูลดอกเบี้ยและค่าใช้จ่ายรายธนาคาร (บันทึกอัตโนมัติใน localStorage)
+          </span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">
+            ปรับแก้ดอกเบี้ยปีที่ 1–3, วงเงินขั้นต่ำ, ค่าใช้จ่าย (E, F) และสวิตช์ฟรีค่าธรรมเนียมทั้ง 9 ธนาคาร
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500">
+            * หมายเหตุ: ข้อมูลในเล่มโครงงานเป็นข้อมูลช่วงจัดทำเล่มและยังไม่ได้อัปเดตเรทล่าสุด คุณสามารถปรับแก้ตัวเลขและเงื่อนไขฟรีของแต่ละธนาคารได้ทันที
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="loadBookPresetBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-navy700 font-bold text-xs transition cursor-pointer"
+          >
+            โหลดค่าตามเล่มโครงงาน
+          </button>
+          <button
+            id="clearSavedOverridesBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs shadow-sm transition cursor-pointer"
+          >
+            ล้างข้อมูลที่ปรับแก้ในเครื่องนี้ (Reset)
+          </button>
+          <button
+            id="closeSettingsBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-navy700 hover:bg-navy800 text-white font-bold text-xs transition cursor-pointer"
+          >
+            ซ่อนแผงตั้งค่า
+          </button>
+        </div>
+      </div>
+
+      <!-- ช่องระบุและแก้ไข "วันที่อัปเดตข้อมูล" ในแผงตั้งค่า -->
+      <div class="rounded-2xl bg-slate-50 border border-slate-200/90 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="space-y-0.5">
+          <label for="dataUpdatedDateInput" class="block text-xs sm:text-sm font-extrabold text-slate-800">
+            วันที่อัปเดตข้อมูล (แสดงบนป้ายสถานะของหน้าเว็บและบันทึกใน localStorage ของเครื่องนี้)
+          </label>
+          <p class="text-[11px] sm:text-xs text-slate-500">
+            สามารถพิมพ์วันที่ตามต้องการ (เช่น 4 ธ.ค. 2569 หรือ 1 ม.ค. 2569) หรือกดปุ่มใช้วันที่ปัจจุบันได้ทันที
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input
+            id="dataUpdatedDateInput"
+            type="text"
+            placeholder="เช่น 4 ธ.ค. 2569"
+            class="w-full sm:w-56 rounded-xl border-2 border-slate-300 focus:border-navy700 focus:ring-0 px-3 py-2 text-xs sm:text-sm font-bold text-slate-900 bg-white"
+          />
+          <button
+            id="useTodayDateBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold text-xs transition cursor-pointer"
+          >
+            ใช้วันที่ปัจจุบัน
+          </button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[1040px] text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+              <th class="py-2.5 px-3 font-bold">ลำดับ / ธนาคาร</th>
+              <th class="py-2.5 px-3 font-bold">ขั้นต่ำ (บาท)</th>
+              <th class="py-2.5 px-3 font-bold">ปีที่ 1 (%)</th>
+              <th class="py-2.5 px-3 font-bold">ปีที่ 2 (%)</th>
+              <th class="py-2.5 px-3 font-bold">ปีที่ 3 (%)</th>
+              <th class="py-2.5 px-3 font-bold">ค่าประเมิน E (บาท)</th>
+              <th class="py-2.5 px-3 font-bold">อัคคีภัย F/ล้าน/ปี (บ.)</th>
+              <th class="py-2.5 px-3 font-bold">สวิตช์ยกเว้น/ฟรีค่าธรรมเนียม</th>
+            </tr>
+          </thead>
+          <tbody id="bankSettingsTableBody" class="divide-y divide-slate-100">
+            <!-- Populated via JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <div id="settingsFeedbackMsg" class="text-xs font-bold text-emerald-700"></div>
+        <button
+          id="saveSettingsBtn"
+          type="button"
+          class="px-5 py-2.5 rounded-xl bg-navy700 hover:bg-navy800 text-white font-extrabold text-xs sm:text-sm shadow-sm transition cursor-pointer"
+        >
+          บันทึกและคำนวณใหม่ทั้งหมด
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 4. ส่วนท้าย (Footer) -->
+  <footer class="mt-8 bg-white border-t border-slate-200 py-5 px-4 text-center">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-slate-600">
+      <p class="font-bold text-slate-800">
+        โครงงานคณิตศาสตร์ เรื่อง การศึกษาและเปรียบเทียบการรีไฟแนนซ์สินเชื่อบ้าน (9 ธนาคารพาณิชย์)
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3 text-xs text-slate-500">
+        <span>สูตรคำนวณ: H + 0.05%P + 1%P + E + F · ลดต้นลดดอกรายปี (3 ปีแรก)</span>
+        <span id="footerUpdatedDateLabel" class="font-bold text-navy700 bg-blue-50 px-2.5 py-0.5 rounded-lg border border-blue-200">
+          อัปเดตข้อมูล: -
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'refinance_9banks_custom_config_v1';
+    const DATE_STORAGE_KEY = 'refinance_9banks_data_updated_date_v1';
+    const DEFAULT_UPDATED_DATE = '4 ธ.ค. 2569 (อ้างอิงโครงงานปีการศึกษา 2568–2569)';
+    const BOOK_UPDATED_DATE = '1 ม.ค. 2569 (ตามข้อมูลในเล่มโครงงาน)';
+
+    /**
+     * ค่ามาตรฐานเริ่มต้นของแอป (สามารถปรับแก้หรือบันทึกเก็บไว้ใน localStorage ได้)
+     * รองรับสวิตช์ฟรีค่าธรรมเนียมทั้ง 4 รายการ: freeMortgage (1%P), freeStamp (0.05%P), freeEval (E), freeFire (F)
+     */
+    const APP_DEFAULT_BANKS = [
+      {
+        id: 'BAY',
+        order: 1,
+        shortName: 'กรุงศรีอยุธยา',
+        code: 'BAY',
+        fullName: 'ธนาคารกรุงศรีอยุธยา (BAY)',
+        minLabel: 'ขั้นต่ำ 1M',
+        minLoan: 1000000,
+        rates: [1.79, 2.89, 3.89],
+        evalFee: 3210,
+        freeEval: true,
+        evalText: 'ฟรี (มูลค่า 3,210 บ.)',
+        fireRatePerMillionPerYear: 1000,
+        freeFire: false,
+        fireText: '1,000 บ./ล้าน/ปี (3 ปี)',
+        freeStamp: false,
+        freeMortgage: false,
+        colorHex: '#f59e0b',
+        badgeBg: 'bg-amber-500 text-white',
+      },
+      {
+        id: 'GHB',
+        order: 2,
+        shortName: 'อาคารสงเคราะห์',
+        code: 'GHB',
+        fullName: 'ธนาคารอาคารสงเคราะห์ (GHB)',
+        minLabel: 'ขั้นต่ำ 500K',
+        minLoan: 500000,
+        rates: [1.75, 2.75, 3.65],
+        evalFee: 2800,
+        freeEval: true,
+        evalText: 'ฟรี (0 บาท)',
+        fireRatePerMillionPerYear: 1000,
+        freeFire: false,
+        fireText: '1,000 บ./ล้าน/ปี (3 ปี)',
+        freeStamp: false,
+        freeMortgage: false,
+        colorHex: '#f97316',
+        badgeBg: 'bg-orange-500 text-white',
+      },
+      {
+        id: 'KTB',
+        order: 3,
+        shortName: 'กรุงไทย',
+        code: 'KTB',
+        fullName: 'ธนาคารกรุงไทย (KTB)',
+        minLabel: 'ขั้นต่ำ 500K',
+        minLoan: 500000,
+        rates: [1.33, 2.58, 3.41],
+        evalFee: 3500,
+        freeEval: true,
+        evalText: 'ฟรี (0 บาท)',
+        fireRatePerMillionPerYear: 1000,
+        freeFire: false,
+        fireText: '1,000 บ./ล้าน/ปี (3 ปี)',
+        freeStamp: false,
+        freeMortgage: false,
+        colorHex: '#0ea5e9',
+        badgeBg: 'bg-sky-500 text-white',
+      },
+      {
+        id: 'GSB',
+        order: 4,
+        shortName: 'ออมสิน',
+        code: 'GSB',
+        fullName: 'ธนาคารออมสิน (GSB)',
+        minLabel: 'ขั้นต่ำ 1M',
+        minLoan: 1000000,
+        rates: [1.45, 2.85, 3.95],
+        evalFee: 3000,
+        freeEval: true,
+        evalText: 'ฟรี (0 บาท)',
+        fireRatePerMillionPerYear: 1000,
+        freeFire: false,
+        fireText: '1,000 บ./ล้าน/ปี (3 ปี)',
+        freeStamp: false,
+        freeMortgage: false,
+        colorHex: '#ec4899',
+        badgeBg: 'bg-pink-500 text-white',
+      },
+      {
+        id: 'BBL',
+        order: 5,
+        shortName: 'กรุงเทพ',
+        code: 'BBL',
+        fullName: 'ธนาคารกรุงเทพ (BBL)',
+        minLabel: 'ขั้นต่ำ 500K',
+        minLoan: 500000,
+        rates: [1.95, 3.15, 4.10],
+        evalFee: 3000,
+        freeEval: true,
+        evalText: 'ฟรี (0 บาท)',
+        fireRatePerMillionPerYear: 1000,
+        freeFire: false,
+        fireText: '1,000 บ./ล้าน/ปี (3 ปี)',
+        freeStamp: false,
+        freeMortgage: false,
+        colorHex: '#2563eb',
+        badgeBg: 'bg-blue-600 text-white',
+      },
+      {
+        id: 'KBANK',
+        order: 6,
+        shortName: 'กสิกรไทย',
+        code: 'KBANK',
+        fullName: 'ธนาคารกสิกรไทย (KBANK)',
+        minLabel: 'ขั้นต่ำ 500K',
+        minLoan: 500000,
+        rates: [2.10, 3.55, 4.55],
+        evalFee: 3000,
+        freeEval: false,
+        evalText: '3,000 บาท',
+        fireRatePerMillionPerYear: 1000,
+        freeFire: false,
+        fireText: '1,000 บ./ล้าน/ปี (3 ปี)',
+        freeStamp: false,
+        freeMortgage: false,
+        colorHex: '#10b981',
+        badgeBg: 'bg-emerald-600 text-white',
+      },
+      {
+        id: 'SCB',
+        order: 7,
+        shortName: 'ไทยพาณิชย์',
+        code: 'SCB',
+        fullName: 'ธนาคารไทยพาณิชย์ (SCB)',
+        minLabel: 'ขั้นต่ำ 500K',
+        minLoan: 500000,
+        rates: [2.25, 3.60, 4.45],
+        evalFee: 2500,
+        freeEval: false,
+        evalText: '2,500 บาท',
+        fireRatePerMillionPerYear: 1000,
+        freeFire: false,
+        fireText: '1,000 บ./ล้าน/ปี (3 ปี)',
+        freeStamp: false,
+        freeMortgage: false,
+        colorHex: '#8b5cf6',
+        badgeBg: 'bg-violet-600 text-white',
+      },
+      {
+        id: 'KKP',
+        order: 8,
+        shortName: 'เกียรตินาคินภัทร',
+        code: 'KKP',
+        fullName: 'ธนาคารเกียรตินาคินภัทร (KKP)',
+        minLabel: 'ขั้นต่ำ 500K',
+        minLoan: 500000,
+        rates: [1.65, 2.70, 3.60],
+        evalFee: 2250,
+        freeEval: true,
+        evalText: 'ฟรี (0 บาท)',
+        fireRatePerMillionPerYear: 1000,
+        freeFire: false,
+        fireText: '1,000 บ./ล้าน/ปี (3 ปี)',
+        freeStamp: false,
+        freeMortgage: false,
+        colorHex: '#6366f1',
+        badgeBg: 'bg-indigo-500 text-white',
+      },
+      {
+        id: 'TTB',
+        order: 9,
+        shortName: 'ทหารไทยธนชาต',
+        code: 'TTB',
+        fullName: 'ธนาคารทหารไทยธนชาต (TTB)',
+        minLabel: 'ขั้นต่ำ 500K',
+        minLoan: 500000,
+        rates: [1.85, 2.95, 3.75],
+        evalFee: 0,
+        freeEval: true,
+        evalText: 'ฟรี (0 บาท)',
+        fireRatePerMillionPerYear: 1000,
+        freeFire: false,
+        fireText: '1,000 บ./ล้าน/ปี (3 ปี)',
+        freeStamp: false,
+        freeMortgage: false,
+        colorHex: '#0284c7',
+        badgeBg: 'bg-sky-600 text-white',
+      },
+    ];
+
+    // ชุดตัวเลขตามตารางที่ 1 ในเล่ม PDF โครงงาน (หน้า 14–24)
+    const BOOK_PRESET_OVERRIDES = {
+      BAY: { rates: [1.79, 2.89, 3.89], evalFee: 3210, freeEval: true, fireRate: 1000, freeFire: false, freeStamp: false, freeMortgage: false },
+      GHB: { rates: [2.55, 3.25, 4.20], evalFee: 2800, freeEval: false, fireRate: 1000, freeFire: false, freeStamp: false, freeMortgage: false },
+      KTB: { rates: [1.83, 2.98, 4.16], evalFee: 3500, freeEval: false, fireRate: 1000, freeFire: false, freeStamp: false, freeMortgage: false },
+      GSB: { rates: [4.895, 4.895, 4.895], evalFee: 3000, freeEval: false, fireRate: 1000, freeFire: true, freeStamp: true, freeMortgage: true },
+      BBL: { rates: [2.75, 3.35, 3.35], evalFee: 3000, freeEval: true, fireRate: 1000, freeFire: false, freeStamp: false, freeMortgage: false },
+      KBANK: { rates: [2.74, 4.23, 4.53], evalFee: 3000, freeEval: false, fireRate: 1000, freeFire: false, freeStamp: false, freeMortgage: false },
+      SCB: { rates: [1.99, 4.84, 4.84], evalFee: 2500, freeEval: true, fireRate: 1000, freeFire: true, freeStamp: false, freeMortgage: true },
+      KKP: { rates: [1.99, 3.375, 4.085], evalFee: 2250, freeEval: true, fireRate: 750, freeFire: false, freeStamp: false, freeMortgage: false },
+      TTB: { rates: [2.79, 2.79, 2.79], evalFee: 0, freeEval: true, fireRate: 1000, freeFire: true, freeStamp: false, freeMortgage: false },
+    };
+
+    function normalizeBank(bank) {
+      const evalFee = Number(bank.evalFee) || 0;
+      const freeEval = Boolean(bank.freeEval);
+      const fireRatePerMillionPerYear = Number(bank.fireRatePerMillionPerYear) || 0;
+      const freeFire = Boolean(bank.freeFire);
+      const freeStamp = Boolean(bank.freeStamp);
+      const freeMortgage = Boolean(bank.freeMortgage);
+
+      const evalText = freeEval
+        ? evalFee > 0
+          ? `ฟรี (มูลค่า ${formatInteger(evalFee)} บ.)`
+          : 'ฟรี (0 บาท)'
+        : `${formatInteger(evalFee)} บาท`;
+
+      const fireText = freeFire
+        ? 'ฟรี (0 บาท)'
+        : `${formatInteger(fireRatePerMillionPerYear)} บ./ล้าน/ปี (3 ปี)`;
+
+      return {
+        ...bank,
+        rates: [
+          Number(bank.rates?.[0]) || 0,
+          Number(bank.rates?.[1]) || 0,
+          Number(bank.rates?.[2]) || 0,
+        ],
+        evalFee,
+        freeEval,
+        evalText,
+        fireRatePerMillionPerYear,
+        freeFire,
+        fireText,
+        freeStamp,
+        freeMortgage,
+      };
+    }
+
+    function cloneBanks(list) {
+      return list.map((b) => normalizeBank({ ...b, rates: [...b.rates] }));
+    }
+
+    function loadBanksFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneBanks(APP_DEFAULT_BANKS);
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || parsed.length !== 9) {
+          return cloneBanks(APP_DEFAULT_BANKS);
+        }
+        return parsed.map((item) => {
+          const base = APP_DEFAULT_BANKS.find((b) => b.id === item.id) || APP_DEFAULT_BANKS[0];
+          return normalizeBank({ ...base, ...item });
+        });
+      } catch (err) {
+        console.warn('Cannot read bank config from localStorage:', err);
+        return cloneBanks(APP_DEFAULT_BANKS);
+      }
+    }
+
+    function persistBanksToStorage(banksList) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(banksList));
+      } catch (err) {
+        console.warn('Cannot save bank config to localStorage:', err);
+      }
+    }
+
+    function loadUpdatedDateFromStorage() {
+      try {
+        const saved = localStorage.getItem(DATE_STORAGE_KEY);
+        if (saved && saved.trim()) {
+          return saved.trim();
+        }
+      } catch (err) {
+        console.warn('Cannot read updated date from localStorage:', err);
+      }
+      return DEFAULT_UPDATED_DATE;
+    }
+
+    function persistUpdatedDateToStorage(dateStr) {
+      try {
+        const clean = (dateStr || '').trim() || DEFAULT_UPDATED_DATE;
+        localStorage.setItem(DATE_STORAGE_KEY, clean);
+      } catch (err) {
+        console.warn('Cannot save updated date to localStorage:', err);
+      }
+    }
+
+    function hasCustomLocalData() {
+      try {
+        return Boolean(localStorage.getItem(STORAGE_KEY) || localStorage.getItem(DATE_STORAGE_KEY));
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function getTodayThaiShortDate() {
+      try {
+        const now = new Date();
+        const thaiMonths = [
+          'ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.',
+          'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'
+        ];
+        const day = now.getDate();
+        const month = thaiMonths[now.getMonth()];
+        const buddhistYear = now.getFullYear() + 543;
+        return `${day} ${month} ${buddhistYear}`;
+      } catch (err) {
+        return DEFAULT_UPDATED_DATE;
+      }
+    }
+
+    // Application State
+    const state = {
+      banks: loadBanksFromStorage(),
+      dataUpdatedDate: loadUpdatedDateFromStorage(),
+      chartMode: 'total',
+      brochurePrincipal: 1000000,
+      showcaseBankId: 'KTB',
+      calcBankId: 'KTB',
+      calcPrincipal: 1000000,
+      calcPayment: 10000,
+      isCustomPayment: false,
+    };
+
+    // Number Formatters
+    function formatMoney(num, decimals = 2) {
+      const safe = Number.isFinite(num) ? num : 0;
+      return safe.toLocaleString('en-US', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+      });
+    }
+
+    function formatInteger(num) {
+      const safe = Number.isFinite(num) ? Math.round(num) : 0;
+      return safe.toLocaleString('en-US');
+    }
+
+    /**
+     * สูตรลดต้นลดดอกรายปีตามโครงงาน (3 ปีแรก):
+     * H1 = P * I1
+     * H2 = (P - (12 * A - H1)) * I2
+     * H3 = (P - (12 * A - H1) - (12 * A - H2)) * I3
+     * H  = H1 + H2 + H3
+     */
+    function calculateRefinanceByProjectFormula(bank, principalP, monthlyPaymentA) {
+      const P = Math.max(0, Number(principalP) || 0);
+      const A = Math.max(0, Number(monthlyPaymentA) || 0);
+
+      const i1 = (Number(bank.rates[0]) || 0) / 100;
+      const i2 = (Number(bank.rates[1]) || 0) / 100;
+      const i3 = (Number(bank.rates[2]) || 0) / 100;
+
+      const annualPay = 12 * A;
+
+      // ปีที่ 1
+      const base1 = P;
+      const H1 = base1 * i1;
+
+      // ปีที่ 2
+      const base2 = Math.max(0, P - (annualPay - H1));
+      const H2 = base2 * i2;
+
+      // ปีที่ 3
+      const base3 = Math.max(0, P - (annualPay - H1) - (annualPay - H2));
+      const H3 = base3 * i3;
+
+      const H = H1 + H2 + H3;
+
+      const yearResults = [
+        { yearNumber: 1, ratePct: Number(bank.rates[0]) || 0, basePrincipal: base1, interest: H1 },
+        { yearNumber: 2, ratePct: Number(bank.rates[1]) || 0, basePrincipal: base2, interest: H2 },
+        { yearNumber: 3, ratePct: Number(bank.rates[2]) || 0, basePrincipal: base3, interest: H3 },
+      ];
+
+      // ค่าดำเนินการตามสูตรโครงงาน: 0.05%P + 1%P + E + F (ตัดรายการที่ธนาคารยกเว้น/ฟรีออก)
+      const mortgageFee = bank.freeMortgage ? 0 : P * 0.01;
+      const stampFee = bank.freeStamp ? 0 : P * 0.0005;
+      const evalFee = bank.freeEval ? 0 : Number(bank.evalFee) || 0;
+      const fireFee = bank.freeFire
+        ? 0
+        : (P / 1000000) * (Number(bank.fireRatePerMillionPerYear) || 0) * 3;
+
+      const totalFees = mortgageFee + stampFee + evalFee + fireFee;
+      const totalCost = H + totalFees;
+
+      const avgRate =
+        ((Number(bank.rates[0]) || 0) + (Number(bank.rates[1]) || 0) + (Number(bank.rates[2]) || 0)) / 3;
+
+      return {
+        P,
+        A,
+        yearResults,
+        H1,
+        H2,
+        H3,
+        H,
+        mortgageFee,
+        stampFee,
+        evalFee,
+        fireFee,
+        totalFees,
+        totalCost,
+        avgRate,
+      };
+    }
+
+    function computeRanks(principalP, monthlyPaymentA, eligibleOnly = false) {
+      const items = state.banks.map((bank) => {
+        const isEligible = principalP >= bank.minLoan && principalP < 3000000;
+        const calc = calculateRefinanceByProjectFormula(bank, principalP, monthlyPaymentA);
+        return {
+          bank,
+          isEligible,
+          calc,
+        };
+      });
+
+      const pool = eligibleOnly ? items.filter((it) => it.isEligible) : items;
+      const sorted = [...pool].sort((a, b) => a.calc.totalCost - b.calc.totalCost);
+
+      const rankMap = {};
+      sorted.forEach((entry, idx) => {
+        rankMap[entry.bank.id] = {
+          rank: idx + 1,
+          totalPool: sorted.length,
+        };
+      });
+
+      return {
+        allItems: items,
+        rankMap,
+        eligibleCount: items.filter((it) => it.isEligible).length,
+      };
+    }
+
+    function renderBrochureChart() {
+      const P = state.brochurePrincipal;
+      const A = P * 0.01;
+      const { allItems, rankMap } = computeRanks(P, A, false);
+
+      const titleEl = document.getElementById('chartDynamicTitle');
+      if (state.chartMode === 'total') {
+        titleEl.textContent = `ค่าใช้จ่ายรีไฟแนนซ์รวม 3 ปี (ฐานเงินต้น ${formatInteger(P)} บาท · ผ่อน ${formatInteger(A)} บ./เดือน)`;
+      } else {
+        titleEl.textContent = `ดอกเบี้ยรวม 3 ปี (H) (ฐานเงินต้น ${formatInteger(P)} บาท · ผ่อน ${formatInteger(A)} บ./เดือน)`;
+      }
+
+      const values = allItems.map((item) =>
+        state.chartMode === 'total' ? item.calc.totalCost : item.calc.H
+      );
+      const rawMax = Math.max(...values, 50000);
+      const stepUnit = rawMax > 350000 ? 60000 : rawMax > 200000 ? 40000 : 20000;
+      const maxAxis = Math.ceil((rawMax * 1.12) / stepUnit) * stepUnit;
+
+      const yAxisEl = document.getElementById('yAxisContainer');
+      const gridLayerEl = document.getElementById('gridLinesLayer');
+      const stepsCount = 5;
+      let yHtml = '';
+      let gridHtml = '';
+
+      for (let i = stepsCount; i >= 0; i--) {
+        const tickVal = (maxAxis / stepsCount) * i;
+        yHtml += `<span>${formatInteger(tickVal)} บ.</span>`;
+        gridHtml += `<div class="w-full border-t border-dashed border-slate-200 ${i === stepsCount ? 'border-t-0' : ''}"></div>`;
+      }
+      yAxisEl.innerHTML = yHtml;
+      gridLayerEl.innerHTML = gridHtml;
+
+      const barsEl = document.getElementById('barsContainer');
+      const xAxisEl = document.getElementById('xAxisContainer');
+      barsEl.innerHTML = '';
+      xAxisEl.innerHTML = '';
+
+      allItems.forEach((item) => {
+        const { bank, calc } = item;
+        const isSelected = bank.id === state.showcaseBankId;
+
+        const interestHeightPct = Math.max(2, (calc.H / maxAxis) * 100);
+        const feeHeightPct =
+          state.chartMode === 'total' && calc.totalFees > 0
+            ? Math.max(1.5, (calc.totalFees / maxAxis) * 100)
+            : 0;
+
+        const colBtn = document.createElement('button');
+        colBtn.type = 'button';
+        colBtn.setAttribute('aria-label', `ดูรายละเอียด ${bank.fullName}`);
+        colBtn.className = `bar-column group relative h-full flex flex-col justify-end items-center px-0.5 sm:px-1 pb-0 cursor-pointer focus:outline-none ${
+          isSelected ? 'selected-col ring-2 ring-navy700/30' : ''
+        }`;
+
+        const feeSegmentHtml =
+          state.chartMode === 'total' && feeHeightPct > 0
+            ? `<div class="bar-segment w-full max-w-[34px] rounded-t-md bg-slate-300/95 border-b border-white/40" style="height: ${feeHeightPct}%;"></div>`
+            : '';
+
+        const interestRadiusClass = feeSegmentHtml ? 'rounded-none' : 'rounded-t-md';
+
+        colBtn.innerHTML = `
+          <div class="w-full h-full flex flex-col justify-end items-center">
+            ${feeSegmentHtml}
+            <div
+              class="bar-segment w-full max-w-[34px] ${interestRadiusClass} shadow-sm ${isSelected ? 'ring-2 ring-offset-1 ring-slate-800' : ''}"
+              style="height: ${interestHeightPct}%; background-color: ${bank.colorHex};"
+            ></div>
+          </div>
+        `;
+
+        colBtn.addEventListener('click', () => {
+          state.showcaseBankId = bank.id;
+          renderBrochureChart();
+          renderShowcaseCard();
+          updateBarDetailBanner(item, rankMap[bank.id].rank);
+        });
+
+        barsEl.appendChild(colBtn);
+
+        const xLabel = document.createElement('button');
+        xLabel.type = 'button';
+        xLabel.className = `text-center text-[10px] sm:text-[11px] leading-tight break-words px-0.5 py-1 rounded-lg transition cursor-pointer ${
+          isSelected ? 'font-extrabold text-navy700 bg-blue-50' : 'font-medium text-slate-600 hover:text-slate-900'
+        }`;
+        xLabel.textContent = bank.shortName;
+        xLabel.addEventListener('click', () => {
+          state.showcaseBankId = bank.id;
+          renderBrochureChart();
+          renderShowcaseCard();
+          updateBarDetailBanner(item, rankMap[bank.id].rank);
+        });
+        xAxisEl.appendChild(xLabel);
+      });
+    }
+
+    function updateBarDetailBanner(item, rank) {
+      const { bank, calc } = item;
+      document.getElementById('chartSelectedBankLabel').textContent = bank.fullName;
+      document.getElementById('barDetailText').innerHTML =
+        `<strong class="text-amber-300">${bank.fullName}</strong> (อันดับ ${rank}/9) · ` +
+        `ดอกเบี้ยปี 1–3: <strong>${bank.rates[0]}% / ${bank.rates[1]}% / ${bank.rates[2]}%</strong> · ` +
+        `H = <strong>${formatMoney(calc.H)} บ.</strong> · ค่าดำเนินการ = <strong>${formatMoney(calc.totalFees)} บ.</strong> · ` +
+        `รวม = <strong class="text-amber-300">${formatMoney(calc.totalCost)} บ.</strong>`;
+    }
+
+    function renderShowcaseCard() {
+      const P = state.brochurePrincipal;
+      const A = P * 0.01;
+      const { rankMap } = computeRanks(P, A, false);
+
+      const bank = state.banks.find((b) => b.id === state.showcaseBankId) || state.banks[2];
+      const calc = calculateRefinanceByProjectFormula(bank, P, A);
+      const rankInfo = rankMap[bank.id] || { rank: 1, totalPool: 9 };
+
+      const badgeEl = document.getElementById('showcaseBankBadge');
+      badgeEl.className = `w-12 h-12 rounded-2xl flex items-center justify-center font-extrabold text-sm sm:text-base shadow-md shrink-0 ${bank.badgeBg}`;
+      badgeEl.textContent = bank.code;
+
+      document.getElementById('showcaseBankName').textContent = bank.fullName;
+      document.getElementById('showcaseRankPill').textContent = `ประหยัดอันดับ ${rankInfo.rank} / ${rankInfo.totalPool}`;
+      document.getElementById('showcaseMinLoan').textContent = `${formatInteger(bank.minLoan)} บาท (< 3,000,000 บ.)`;
+
+      document.getElementById('showcaseAvgRate').textContent = `เฉลี่ย ${calc.avgRate.toFixed(2)}%/ปี`;
+      document.getElementById('showcaseRate1').textContent = `${bank.rates[0].toFixed(2)}%`;
+      document.getElementById('showcaseRate2').textContent = `${bank.rates[1].toFixed(2)}%`;
+      document.getElementById('showcaseRate3').textContent = `${bank.rates[2].toFixed(2)}%`;
+
+      document.getElementById('showcaseEvalFee').textContent = bank.evalText;
+      document.getElementById('showcaseFireFee').textContent = bank.fireText;
+
+      const stampEl = document.getElementById('showcaseStampFee');
+      if (bank.freeStamp) {
+        stampEl.textContent = 'ฟรี (ยกเว้น 0.05%)';
+        stampEl.className = 'font-bold text-emerald-300 text-right';
+      } else {
+        stampEl.textContent = '0.05% ของเงินกู้';
+        stampEl.className = 'font-bold text-white text-right';
+      }
+
+      const mortgageEl = document.getElementById('showcaseMortgageFee');
+      if (bank.freeMortgage) {
+        mortgageEl.textContent = 'ฟรี (ยกเว้น 1%)';
+        mortgageEl.className = 'font-bold text-emerald-300 text-right';
+      } else {
+        mortgageEl.textContent = '1% ของเงินกู้';
+        mortgageEl.className = 'font-bold text-amber-300 text-right';
+      }
+
+      document.getElementById('showcaseSubInterest').textContent = `ดอกเบี้ยรวม ${formatMoney(calc.H)} บ.`;
+      document.getElementById('showcaseTotalCost').textContent = `${formatMoney(calc.totalCost)} บ.`;
+    }
+
+    function renderCalculatorSection() {
+      const P = Math.max(0, Number(state.calcPrincipal) || 0);
+      const A = Math.max(0, Number(state.calcPayment) || 0);
+
+      const listEl = document.getElementById('bankSelectorList');
+      listEl.innerHTML = '';
+
+      state.banks.forEach((bank) => {
+        const isSelected = bank.id === state.calcBankId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl border text-left transition cursor-pointer ${
+          isSelected
+            ? 'border-2 border-navy700 bg-blue-50/50 shadow-sm'
+            : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'
+        }`;
+
+        btn.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${bank.colorHex};"></span>
+            <span class="text-sm truncate ${isSelected ? 'font-extrabold text-navy900' : 'font-semibold text-slate-700'}">
+              ${bank.order}. ${bank.shortName}
+            </span>
+          </div>
+          <span class="shrink-0 text-xs font-bold px-2.5 py-0.5 rounded-lg ${
+            isSelected ? 'bg-navy700 text-white' : 'bg-slate-100 text-slate-600'
+          }">
+            ${bank.minLabel}
+          </span>
+        `;
+
+        btn.addEventListener('click', () => {
+          state.calcBankId = bank.id;
+          renderCalculatorSection();
+        });
+
+        listEl.appendChild(btn);
+      });
+
+      const selectedBank = state.banks.find((b) => b.id === state.calcBankId) || state.banks[2];
+      document.getElementById('bankMinBadge').textContent = `ขั้นต่ำ: ${formatInteger(selectedBank.minLoan)} บ.`;
+
+      document.querySelectorAll('.quick-p-btn').forEach((btn) => {
+        const val = Number(btn.getAttribute('data-quick-p'));
+        if (val === P) {
+          btn.className = 'quick-p-btn py-2 px-2 rounded-xl border border-navy700 bg-blue-50 text-xs font-extrabold text-navy700 transition cursor-pointer';
+        } else {
+          btn.className = 'quick-p-btn py-2 px-2 rounded-xl border border-slate-200 hover:border-navy700 hover:bg-blue-50/60 text-xs font-bold text-slate-700 transition cursor-pointer';
+        }
+      });
+
+      const meetsMin = P >= selectedBank.minLoan;
+      const belowThreeM = P < 3000000;
+      const isEligible = meetsMin && belowThreeM;
+
+      const statusBox = document.getElementById('eligibilityStatusBox');
+      const statusIcon = document.getElementById('eligibilityIcon');
+      const statusText = document.getElementById('eligibilityText');
+
+      if (isEligible) {
+        statusBox.className = 'rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 flex items-start gap-3 text-emerald-900';
+        statusIcon.className = 'w-6 h-6 rounded-lg bg-emerald-500 text-white flex items-center justify-center shrink-0 mt-0.5 font-extrabold text-xs';
+        statusIcon.textContent = '✓';
+        statusText.textContent = `เข้าเงื่อนไข ${selectedBank.fullName} (วงเงินขั้นต่ำ ${formatInteger(selectedBank.minLoan)} บ. และน้อยกว่า 3 ล้านบาท) คำนวณตามสูตรลดต้นลดดอก 3 ปีเรียบร้อย`;
+      } else {
+        statusBox.className = 'rounded-2xl bg-amber-50 border border-amber-300 p-3.5 flex items-start gap-3 text-amber-950';
+        statusIcon.className = 'w-6 h-6 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0 mt-0.5 font-extrabold text-xs';
+        statusIcon.textContent = '!';
+        if (!meetsMin && !belowThreeM) {
+          statusText.textContent = `เงินต้น ${formatInteger(P)} บ. ต่ำกว่าขั้นต่ำของ ${selectedBank.shortName} (${formatInteger(selectedBank.minLoan)} บ.) และเกินเกณฑ์โครงการ (< 3,000,000 บ.) แต่ระบบยังคงแสดงผลจำลองตามสูตรให้ตรวจสอบ`;
+        } else if (!meetsMin) {
+          statusText.textContent = `เงินต้น ${formatInteger(P)} บ. ต่ำกว่าวงเงินขั้นต่ำของ ${selectedBank.fullName} (${formatInteger(selectedBank.minLoan)} บ.) ระบบแสดงผลจำลองตามสูตรเพื่อเปรียบเทียบ`;
+        } else {
+          statusText.textContent = `เงินต้น ${formatInteger(P)} บ. เกินเงื่อนไขโครงการที่กำหนด (น้อยกว่า 3,000,000 บาท) ระบบแสดงผลจำลองตามสูตรเพื่อเปรียบเทียบ`;
+        }
+      }
+
+      const calc = calculateRefinanceByProjectFormula(selectedBank, P, A);
+      const eligibleRankData = computeRanks(P, A, true);
+      const allRankData = computeRanks(P, A, false);
+
+      const rankBadgeEl = document.getElementById('calcRankBadge');
+      if (isEligible && eligibleRankData.rankMap[selectedBank.id]) {
+        const rInfo = eligibleRankData.rankMap[selectedBank.id];
+        rankBadgeEl.textContent = `ประหยัดอันดับ ${rInfo.rank} จาก ${rInfo.totalPool} ธนาคารที่กู้วงเงินนี้ได้`;
+      } else {
+        const allInfo = allRankData.rankMap[selectedBank.id] || { rank: 1, totalPool: 9 };
+        rankBadgeEl.textContent = `อันดับจำลอง ${allInfo.rank} จาก 9 ธนาคาร (นอกเงื่อนไขวงเงิน)`;
+      }
+
+      document.getElementById('calcBankTitle').textContent = selectedBank.fullName;
+      document.getElementById('calcGrandTotal').textContent = formatMoney(calc.totalCost);
+      document.getElementById('calcTotalInterestSub').textContent = `${formatMoney(calc.H)} บาท`;
+      document.getElementById('calcTotalFeesSub').textContent = `${formatMoney(calc.totalFees)} บาท`;
+
+      calc.yearResults.forEach((yr, idx) => {
+        const num = idx + 1;
+        document.getElementById(`y${num}RateLabel`).textContent = `${yr.ratePct.toFixed(2)}%`;
+        document.getElementById(`y${num}InterestVal`).textContent = `${formatMoney(yr.interest)} บ.`;
+        document.getElementById(`y${num}BaseVal`).textContent = `ฐานต้น: ${formatInteger(yr.basePrincipal)} บ.`;
+      });
+
+      const mortgageEl = document.getElementById('feeMortgageVal');
+      mortgageEl.textContent = selectedBank.freeMortgage
+        ? '0.00 บ. (ฟรี)'
+        : `${formatMoney(calc.mortgageFee)} บ.`;
+      mortgageEl.className = selectedBank.freeMortgage
+        ? 'text-sm sm:text-base font-extrabold text-emerald-300'
+        : 'text-sm sm:text-base font-extrabold text-amber-300';
+
+      const stampEl = document.getElementById('feeStampVal');
+      stampEl.textContent = selectedBank.freeStamp
+        ? '0.00 บ. (ฟรี)'
+        : `${formatMoney(calc.stampFee)} บ.`;
+      stampEl.className = selectedBank.freeStamp
+        ? 'text-sm sm:text-base font-extrabold text-emerald-300'
+        : 'text-sm sm:text-base font-extrabold text-white';
+
+      const evalEl = document.getElementById('feeEvalVal');
+      evalEl.textContent = calc.evalFee === 0 ? '0.00 บ. (ฟรี)' : `${formatMoney(calc.evalFee)} บ.`;
+      evalEl.className = calc.evalFee === 0
+        ? 'text-sm sm:text-base font-extrabold text-emerald-300'
+        : 'text-sm sm:text-base font-extrabold text-white';
+
+      const fireEl = document.getElementById('feeFireVal');
+      fireEl.textContent = selectedBank.freeFire
+        ? '0.00 บ. (ฟรี)'
+        : `${formatMoney(calc.fireFee)} บ.`;
+      fireEl.className = selectedBank.freeFire
+        ? 'text-sm sm:text-base font-extrabold text-emerald-300'
+        : 'text-sm sm:text-base font-extrabold text-white';
+
+      document.getElementById('formulaSubstitutionText').textContent =
+        `ค่าใช้จ่ายรวม = ${formatMoney(calc.H)} (H) + ${formatMoney(calc.stampFee)} (อากร) + ` +
+        `${formatMoney(calc.mortgageFee)} (จดจำนอง 1%) + ${formatMoney(calc.evalFee)} (ประเมิน E) + ` +
+        `${formatMoney(calc.fireFee)} (อัคคีภัย F) = ${formatMoney(calc.totalCost)} บาท`;
+    }
+
+    function renderDataStatusAndDateUI() {
+      const dateText = state.dataUpdatedDate || DEFAULT_UPDATED_DATE;
+      const isCustom = hasCustomLocalData();
+
+      const topBadge = document.getElementById('topBarUpdatedDateBadge');
+      if (topBadge) topBadge.textContent = `อัปเดตข้อมูล: ${dateText}`;
+
+      const bannerDate = document.getElementById('bannerDataUpdatedDate');
+      if (bannerDate) bannerDate.textContent = dateText;
+
+      const heroTag = document.getElementById('heroUpdatedDateTag');
+      if (heroTag) heroTag.textContent = `อัปเดตข้อมูล: ${dateText}`;
+
+      const footerLabel = document.getElementById('footerUpdatedDateLabel');
+      if (footerLabel) footerLabel.textContent = `อัปเดตข้อมูล: ${dateText}`;
+
+      const modeDot = document.getElementById('storageModeDot');
+      const modeLabel = document.getElementById('storageModeLabel');
+      const explainEl = document.getElementById('storageExplanationText');
+
+      if (modeDot && modeLabel && explainEl) {
+        if (isCustom) {
+          modeDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+          modeLabel.textContent = 'กำลังใช้ข้อมูลที่ปรับแก้ในเครื่องนี้ (localStorage)';
+          explainEl.textContent = 'ข้อมูลที่แก้ไขและวันที่อัปเดตถูกบันทึกไว้เฉพาะในเบราว์เซอร์ของเครื่องนี้เท่านั้น (ข้อมูลแต่ละเครื่องแยกกัน)';
+        } else {
+          modeDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+          modeLabel.textContent = 'ค่าเริ่มต้นของแอป (ยังไม่ถูกปรับแก้ในเครื่องนี้)';
+          explainEl.textContent = 'ข้อมูลแต่ละเครื่องแยกกันใน localStorage หากมีการแก้ไขจะบันทึกเฉพาะเครื่องนี้และกดปุ่ม Reset คืนค่าได้ทันที';
+        }
+      }
+
+      const dateInput = document.getElementById('dataUpdatedDateInput');
+      if (dateInput && document.activeElement !== dateInput) {
+        dateInput.value = dateText;
+      }
+    }
+
+    function renderBankSettingsTable() {
+      renderDataStatusAndDateUI();
+      const tbody = document.getElementById('bankSettingsTableBody');
+      tbody.innerHTML = '';
+
+      state.banks.forEach((bank) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/70';
+        tr.innerHTML = `
+          <td class="py-2.5 px-3 font-bold text-slate-800 whitespace-nowrap">
+            <span class="inline-block w-2.5 h-2.5 rounded-full mr-2" style="background-color: ${bank.colorHex};"></span>
+            ${bank.order}. ${bank.fullName}
+          </td>
+          <td class="py-2 px-2">
+            <input type="number" step="50000" min="100000" max="2950000"
+              data-field="minLoan" data-bank-id="${bank.id}"
+              value="${bank.minLoan}"
+              class="cfg-input w-28 rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-bold text-slate-800" />
+          </td>
+          <td class="py-2 px-2">
+            <input type="number" step="0.005" min="0" max="25"
+              data-field="rate0" data-bank-id="${bank.id}"
+              value="${bank.rates[0]}"
+              class="cfg-input w-20 rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-bold text-slate-800" />
+          </td>
+          <td class="py-2 px-2">
+            <input type="number" step="0.005" min="0" max="25"
+              data-field="rate1" data-bank-id="${bank.id}"
+              value="${bank.rates[1]}"
+              class="cfg-input w-20 rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-bold text-slate-800" />
+          </td>
+          <td class="py-2 px-2">
+            <input type="number" step="0.005" min="0" max="25"
+              data-field="rate2" data-bank-id="${bank.id}"
+              value="${bank.rates[2]}"
+              class="cfg-input w-20 rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-bold text-slate-800" />
+          </td>
+          <td class="py-2 px-2">
+            <input type="number" step="100" min="0" max="50000"
+              data-field="evalFee" data-bank-id="${bank.id}"
+              value="${bank.evalFee}"
+              class="cfg-input w-24 rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-bold text-slate-800" />
+          </td>
+          <td class="py-2 px-2">
+            <input type="number" step="100" min="0" max="20000"
+              data-field="fireRate" data-bank-id="${bank.id}"
+              value="${bank.fireRatePerMillionPerYear}"
+              class="cfg-input w-24 rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-bold text-slate-800" />
+          </td>
+          <td class="py-2 px-2">
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+              <label class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 cursor-pointer">
+                <input type="checkbox" data-field="freeMortgage" data-bank-id="${bank.id}" ${bank.freeMortgage ? 'checked' : ''} class="cfg-check rounded text-emerald-600" />
+                <span>ฟรีจดจำนอง</span>
+              </label>
+              <label class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 cursor-pointer">
+                <input type="checkbox" data-field="freeStamp" data-bank-id="${bank.id}" ${bank.freeStamp ? 'checked' : ''} class="cfg-check rounded text-emerald-600" />
+                <span>ฟรีอากร</span>
+              </label>
+              <label class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 cursor-pointer">
+                <input type="checkbox" data-field="freeEval" data-bank-id="${bank.id}" ${bank.freeEval ? 'checked' : ''} class="cfg-check rounded text-emerald-600" />
+                <span>ฟรีประเมิน</span>
+              </label>
+              <label class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 cursor-pointer">
+                <input type="checkbox" data-field="freeFire" data-bank-id="${bank.id}" ${bank.freeFire ? 'checked' : ''} class="cfg-check rounded text-emerald-600" />
+                <span>ฟรีอัคคีภัย</span>
+              </label>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function saveSettingsFromTable() {
+      try {
+        const inputs = document.querySelectorAll('.cfg-input');
+        const checks = document.querySelectorAll('.cfg-check');
+        const mapByBank = {};
+
+        inputs.forEach((inp) => {
+          const bankId = inp.getAttribute('data-bank-id');
+          const field = inp.getAttribute('data-field');
+          if (!mapByBank[bankId]) mapByBank[bankId] = {};
+          mapByBank[bankId][field] = Number(inp.value);
+        });
+
+        checks.forEach((chk) => {
+          const bankId = chk.getAttribute('data-bank-id');
+          const field = chk.getAttribute('data-field');
+          if (!mapByBank[bankId]) mapByBank[bankId] = {};
+          mapByBank[bankId][field] = Boolean(chk.checked);
+        });
+
+        state.banks = state.banks.map((bank) => {
+          const patch = mapByBank[bank.id] || {};
+          const minLoan = Number.isFinite(patch.minLoan) && patch.minLoan > 0 ? patch.minLoan : bank.minLoan;
+          const r0 = Number.isFinite(patch.rate0) && patch.rate0 >= 0 ? patch.rate0 : bank.rates[0];
+          const r1 = Number.isFinite(patch.rate1) && patch.rate1 >= 0 ? patch.rate1 : bank.rates[1];
+          const r2 = Number.isFinite(patch.rate2) && patch.rate2 >= 0 ? patch.rate2 : bank.rates[2];
+          const evalFee = Number.isFinite(patch.evalFee) && patch.evalFee >= 0 ? patch.evalFee : bank.evalFee;
+          const fireRate =
+            Number.isFinite(patch.fireRate) && patch.fireRate >= 0
+              ? patch.fireRate
+              : bank.fireRatePerMillionPerYear;
+
+          const minM = (minLoan / 1000000).toFixed(1).replace(/\.0$/, '');
+          const minLabel = minLoan >= 1000000 ? `ขั้นต่ำ ${minM}M` : `ขั้นต่ำ ${Math.round(minLoan / 1000)}K`;
+
+          return normalizeBank({
+            ...bank,
+            minLoan,
+            minLabel,
+            rates: [r0, r1, r2],
+            evalFee,
+            freeEval: Boolean(patch.freeEval),
+            fireRatePerMillionPerYear: fireRate,
+            freeFire: Boolean(patch.freeFire),
+            freeStamp: Boolean(patch.freeStamp),
+            freeMortgage: Boolean(patch.freeMortgage),
+          });
+        });
+
+        const dateInput = document.getElementById('dataUpdatedDateInput');
+        const nextDate = (dateInput?.value || '').trim() || DEFAULT_UPDATED_DATE;
+        state.dataUpdatedDate = nextDate;
+
+        persistBanksToStorage(state.banks);
+        persistUpdatedDateToStorage(state.dataUpdatedDate);
+        renderAll();
+        const msgEl = document.getElementById('settingsFeedbackMsg');
+        msgEl.textContent = `บันทึกข้อมูลธนาคารและวันที่อัปเดต (${state.dataUpdatedDate}) ลง localStorage เรียบร้อยแล้ว`;
+        setTimeout(() => {
+          msgEl.textContent = '';
+        }, 4500);
+      } catch (err) {
+        console.error('Error saving bank settings:', err);
+        document.getElementById('settingsFeedbackMsg').textContent = 'เกิดข้อผิดพลาดในการบันทึก กรุณาตรวจสอบตัวเลข';
+      }
+    }
+
+    function resetAllLocalDataInDevice() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(DATE_STORAGE_KEY);
+      } catch (err) {
+        console.warn('Cannot clear localStorage:', err);
+      }
+      state.banks = cloneBanks(APP_DEFAULT_BANKS);
+      state.dataUpdatedDate = DEFAULT_UPDATED_DATE;
+      renderAll();
+      const settingsPanel = document.getElementById('bankSettingsPanel');
+      if (settingsPanel && !settingsPanel.classList.contains('hidden')) {
+        renderBankSettingsTable();
+      }
+      const msgEl = document.getElementById('settingsFeedbackMsg');
+      if (msgEl) {
+        msgEl.textContent = 'ล้างข้อมูลที่ปรับแก้ในเครื่องนี้ (Reset) และกลับสู่ค่าเริ่มต้นของแอปเรียบร้อยแล้ว';
+        setTimeout(() => {
+          msgEl.textContent = '';
+        }, 4500);
+      }
+    }
+
+    function renderAll() {
+      renderDataStatusAndDateUI();
+      renderBrochureChart();
+      renderShowcaseCard();
+      renderCalculatorSection();
+    }
+
+    function bindEvents() {
+      const totalBtn = document.getElementById('modeTotalBtn');
+      const interestBtn = document.getElementById('modeInterestBtn');
+
+      totalBtn.addEventListener('click', () => {
+        state.chartMode = 'total';
+        totalBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-navy700 text-white shadow-sm';
+        interestBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:text-slate-900';
+        renderBrochureChart();
+      });
+
+      interestBtn.addEventListener('click', () => {
+        state.chartMode = 'interest';
+        interestBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-navy700 text-white shadow-sm';
+        totalBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:text-slate-900';
+        renderBrochureChart();
+      });
+
+      document.querySelectorAll('.preset-p-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = Number(btn.getAttribute('data-preset-p'));
+          state.brochurePrincipal = val;
+
+          state.calcPrincipal = val;
+          state.calcPayment = Math.round(val * 0.01);
+          document.getElementById('principalInput').value = state.calcPrincipal;
+          document.getElementById('paymentInput').value = state.calcPayment;
+
+          document.querySelectorAll('.preset-p-btn').forEach((b) => {
+            const bVal = Number(b.getAttribute('data-preset-p'));
+            if (bVal === val) {
+              b.className = 'preset-p-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer bg-amber-500 text-white shadow-sm';
+            } else {
+              b.className = 'preset-p-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer text-amber-900 hover:bg-amber-200/70';
+            }
+          });
+
+          renderAll();
+        });
+      });
+
+      document.getElementById('jumpToCalculatorBtn').addEventListener('click', () => {
+        state.calcBankId = state.showcaseBankId;
+        renderCalculatorSection();
+        document.getElementById('calculatorSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      const principalInput = document.getElementById('principalInput');
+      principalInput.addEventListener('input', (e) => {
+        const val = Math.max(0, Number(e.target.value) || 0);
+        state.calcPrincipal = val;
+        if (!state.isCustomPayment) {
+          state.calcPayment = Math.round(val * 0.01);
+          document.getElementById('paymentInput').value = state.calcPayment;
+        }
+        renderCalculatorSection();
+      });
+
+      document.querySelectorAll('.quick-p-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = Number(btn.getAttribute('data-quick-p'));
+          state.calcPrincipal = val;
+          principalInput.value = val;
+          state.calcPayment = Math.round(val * 0.01);
+          state.isCustomPayment = false;
+          document.getElementById('paymentInput').value = state.calcPayment;
+          renderCalculatorSection();
+        });
+      });
+
+      const paymentInput = document.getElementById('paymentInput');
+      paymentInput.addEventListener('input', (e) => {
+        state.calcPayment = Math.max(0, Number(e.target.value) || 0);
+        state.isCustomPayment = true;
+        renderCalculatorSection();
+      });
+
+      document.getElementById('resetStandardPaymentBtn').addEventListener('click', () => {
+        state.calcPayment = Math.round(state.calcPrincipal * 0.01);
+        state.isCustomPayment = false;
+        paymentInput.value = state.calcPayment;
+        renderCalculatorSection();
+      });
+
+      const settingsPanel = document.getElementById('bankSettingsPanel');
+      const openSettingsHandler = () => {
+        settingsPanel.classList.remove('hidden');
+        renderBankSettingsTable();
+        settingsPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+
+      document.getElementById('toggleSettingsBtnTop').addEventListener('click', () => {
+        settingsPanel.classList.toggle('hidden');
+        if (!settingsPanel.classList.contains('hidden')) {
+          renderBankSettingsTable();
+          settingsPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
+      document.getElementById('openSettingsFromNoticeBtn').addEventListener('click', openSettingsHandler);
+      const bannerOpenBtn = document.getElementById('openSettingsFromBannerBtn');
+      if (bannerOpenBtn) bannerOpenBtn.addEventListener('click', openSettingsHandler);
+
+      const topResetBtn = document.getElementById('resetLocalDataTopBtn');
+      if (topResetBtn) topResetBtn.addEventListener('click', resetAllLocalDataInDevice);
+
+      const bannerResetBtn = document.getElementById('resetLocalDataBannerBtn');
+      if (bannerResetBtn) bannerResetBtn.addEventListener('click', resetAllLocalDataInDevice);
+
+      const useTodayBtn = document.getElementById('useTodayDateBtn');
+      if (useTodayBtn) {
+        useTodayBtn.addEventListener('click', () => {
+          const todayStr = getTodayThaiShortDate();
+          const dateInput = document.getElementById('dataUpdatedDateInput');
+          if (dateInput) dateInput.value = todayStr;
+          state.dataUpdatedDate = todayStr;
+          persistUpdatedDateToStorage(todayStr);
+          renderDataStatusAndDateUI();
+          const msgEl = document.getElementById('settingsFeedbackMsg');
+          if (msgEl) msgEl.textContent = `ตั้งวันที่อัปเดตเป็นวันที่ปัจจุบัน (${todayStr}) แล้ว`;
+        });
+      }
+
+      document.getElementById('closeSettingsBtn').addEventListener('click', () => {
+        settingsPanel.classList.add('hidden');
+      });
+
+      document.getElementById('saveSettingsBtn').addEventListener('click', saveSettingsFromTable);
+
+      document.getElementById('clearSavedOverridesBtn').addEventListener('click', resetAllLocalDataInDevice);
+
+      document.getElementById('loadBookPresetBtn').addEventListener('click', () => {
+        state.banks = state.banks.map((b) => {
+          const book = BOOK_PRESET_OVERRIDES[b.id];
+          if (!book) return b;
+          return normalizeBank({
+            ...b,
+            rates: [...book.rates],
+            evalFee: book.evalFee,
+            freeEval: book.freeEval,
+            fireRatePerMillionPerYear: book.fireRate,
+            freeFire: book.freeFire,
+            freeStamp: book.freeStamp,
+            freeMortgage: book.freeMortgage,
+          });
+        });
+        state.dataUpdatedDate = BOOK_UPDATED_DATE;
+        persistBanksToStorage(state.banks);
+        persistUpdatedDateToStorage(state.dataUpdatedDate);
+        renderBankSettingsTable();
+        renderAll();
+        document.getElementById('settingsFeedbackMsg').textContent = 'โหลดค่าตามตารางในเล่มโครงงานและบันทึกลง localStorage เรียบร้อยแล้ว';
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      bindEvents();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
