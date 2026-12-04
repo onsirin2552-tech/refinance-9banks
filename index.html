@@ -66,6 +66,12 @@
       background-color: rgba(23, 52, 115, 0.05);
       border-radius: 16px;
     }
+    .score-pill {
+      transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .score-pill:active {
+      transform: scale(0.95);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-slate-900">
@@ -109,9 +115,9 @@
   <!-- Main Container -->
   <main class="w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 flex-1">
 
-    <!-- Page Switcher Bar (Keeps Page 1 clean for mobile users while allowing instant jump to Page 2) -->
-    <nav aria-label="การนำทางหน้าเว็บ" class="rounded-2xl bg-white border border-slate-200/90 p-2 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
-      <div class="grid grid-cols-2 gap-2 flex-1">
+    <!-- Page Switcher Bar (Page 1, Page 2, and Page 3) -->
+    <nav aria-label="การนำทางหน้าเว็บ" class="rounded-2xl bg-white border border-slate-200/90 p-2 shadow-sm flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-2">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 flex-1">
         <button
           id="navPage1Btn"
           type="button"
@@ -126,8 +132,15 @@
         >
           <span>หน้า 2 · เกร็ดความรู้ (รีไฟแนนซ์ vs รีเทนชั่น)</span>
         </button>
+        <button
+          id="navPage3Btn"
+          type="button"
+          class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200"
+        >
+          <span>หน้า 3 · แบบสอบถามความพึงพอใจและข้อเสนอแนะ</span>
+        </button>
       </div>
-      <div class="hidden lg:flex items-center gap-2 px-3 text-xs text-slate-500 font-medium shrink-0">
+      <div class="hidden xl:flex items-center gap-2 px-3 text-xs text-slate-500 font-medium shrink-0">
         <span>สลับหน้าได้ทันทีโดยไม่เสียค่าที่ตั้งไว้</span>
       </div>
     </nav>
@@ -985,16 +998,256 @@
 
         <div class="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100">
           <p class="text-xs sm:text-sm text-slate-500">
-            ลองกลับไปที่หน้า 1 เพื่อทดสอบตัวเลขเงินต้นและเปรียบเทียบ 9 ธนาคารตามสูตรของโครงงาน
+            ทดลองคำนวณตัวเลขเงินต้นหรือร่วมประเมินความพึงพอใจต่อโครงงานได้ที่หน้าถัดไป
           </p>
-          <button
-            id="backToPage1FromKnowledgeBtn"
-            type="button"
-            class="px-4 py-2.5 rounded-xl bg-navy700 hover:bg-navy800 text-white font-extrabold text-xs sm:text-sm shadow-sm transition cursor-pointer"
-          >
-            ← กลับไปหน้า 1 (คำนวณ &amp; กราฟ)
-          </button>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              id="backToPage1FromKnowledgeBtn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-xs sm:text-sm transition cursor-pointer"
+            >
+              ← กลับไปหน้า 1 (คำนวณ &amp; กราฟ)
+            </button>
+            <button
+              id="goToPage3FromKnowledgeBtn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl bg-navy700 hover:bg-navy800 text-white font-extrabold text-xs sm:text-sm shadow-sm transition cursor-pointer"
+            >
+              ไปหน้า 3 (แบบสอบถาม) →
+            </button>
+          </div>
         </div>
+      </section>
+
+    </div>
+
+    <!-- ==================== หน้า 3: แบบสอบถามความพึงพอใจและข้อเสนอแนะ ==================== -->
+    <div id="page3View" class="hidden space-y-6">
+
+      <!-- Page 3 Hero Header -->
+      <header class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#0b1938] via-[#13295b] to-[#1a387a] text-white shadow-darkcard border border-blue-900/50 p-5 sm:p-8">
+        <div class="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full bg-amber-400/10 blur-3xl"></div>
+        <div class="relative space-y-3 max-w-4xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-amber-300 text-xs sm:text-sm font-bold">
+            <span>หน้า 3 · ประเมินผลและข้อเสนอแนะโครงงานคณิตศาสตร์</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-snug">
+            แบบสอบถามความพึงพอใจและข้อเสนอแนะ
+          </h2>
+          <p class="text-xs sm:text-base text-blue-100/90 leading-relaxed">
+            ร่วมแสดงความคิดเห็นต่อการใช้งานหน้าเปรียบเทียบและคำนวณรีไฟแนนซ์บ้าน 9 ธนาคาร หน้าเกร็ดความรู้ และดีไซน์โดยรวม ข้อมูลจะถูกบันทึกเข้า Google Sheets ของโครงงานโดยอัตโนมัติค่ะ
+          </p>
+        </div>
+        <div class="h-1.5 w-full bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-300 mt-6 -mx-5 sm:-mx-8" style="width: calc(100% + 4rem);"></div>
+      </header>
+
+      <!-- Survey Card -->
+      <section aria-labelledby="surveyFormHeading" class="rounded-3xl bg-white shadow-card border border-slate-200/80 p-5 sm:p-7 lg:p-8">
+        <div class="border-b border-slate-100 pb-4 mb-6">
+          <h3 id="surveyFormHeading" class="text-lg sm:text-xl font-extrabold text-slate-900">
+            ตอบแบบสอบถาม 5 หัวข้อ (ใช้เวลาไม่เกิน 1 นาที)
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">
+            หัวข้อที่มีเครื่องหมาย <span class="text-rose-600 font-bold">*</span> จำเป็นต้องเลือกหรือให้คะแนนก่อนส่งแบบสอบถามค่ะ
+          </p>
+        </div>
+
+        <!-- Success Confirmation Card -->
+        <div
+          id="surveySuccessPanel"
+          class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-6 sm:p-7 text-center space-y-4"
+          role="alert"
+        >
+          <div class="mx-auto w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-sm">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <div class="space-y-1.5">
+            <h4 class="text-lg sm:text-xl font-extrabold text-emerald-950">
+              ส่งแบบสอบถามเรียบร้อยแล้วค่ะ
+            </h4>
+            <p class="text-xs sm:text-sm text-emerald-800 leading-relaxed max-w-xl mx-auto">
+              ขอบคุณที่ร่วมประเมินและให้ข้อเสนอแนะต่อโครงงาน ระบบได้ส่งข้อมูลไปยังชีต <strong>แบบสอบถามรีไฟแนนซ์ 9 ธนาคาร</strong> บน Google Sheets เรียบร้อยแล้วค่ะ
+            </p>
+          </div>
+          <div class="pt-2 flex flex-wrap items-center justify-center gap-2.5">
+            <button
+              id="submitAnotherResponseBtn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition cursor-pointer"
+            >
+              ส่งคำตอบเพิ่มเติม
+            </button>
+            <button
+              id="backToPage1FromSurveyBtn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl bg-white hover:bg-emerald-100/70 text-emerald-900 border border-emerald-300 font-extrabold text-xs sm:text-sm transition cursor-pointer"
+            >
+              กลับไปหน้า 1 (คำนวณ &amp; กราฟ)
+            </button>
+            <button
+              id="backToPage2FromSurveyBtn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl bg-white hover:bg-emerald-100/70 text-emerald-900 border border-emerald-300 font-extrabold text-xs sm:text-sm transition cursor-pointer"
+            >
+              ไปหน้า 2 (เกร็ดความรู้)
+            </button>
+          </div>
+        </div>
+
+        <!-- 5-Question Survey Form -->
+        <form id="projectSurveyForm" novalidate class="space-y-6">
+
+          <!-- ข้อ 1: สถานะ/ความสนใจของผู้ตอบ -> status -->
+          <fieldset class="rounded-2xl bg-slate-50/80 border border-slate-200/80 p-4 sm:p-5 space-y-3">
+            <legend class="text-sm sm:text-base font-extrabold text-slate-900 px-1">
+              1. สถานะ/ความสนใจของผู้ตอบ <span class="text-rose-600">*</span>
+            </legend>
+            <div id="statusChoiceGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <label class="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs sm:text-sm font-bold text-slate-700 hover:border-navy700/50 cursor-pointer transition has-[:checked]:border-navy700 has-[:checked]:bg-blue-50/70 has-[:checked]:text-navy900">
+                <input type="radio" name="status" value="กำลังผ่อนบ้าน" class="w-4 h-4 accent-[#173473]" />
+                <span>กำลังผ่อนบ้าน</span>
+              </label>
+
+              <label class="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs sm:text-sm font-bold text-slate-700 hover:border-navy700/50 cursor-pointer transition has-[:checked]:border-navy700 has-[:checked]:bg-blue-50/70 has-[:checked]:text-navy900">
+                <input type="radio" name="status" value="สนใจรีไฟแนนซ์" class="w-4 h-4 accent-[#173473]" />
+                <span>สนใจรีไฟแนนซ์</span>
+              </label>
+
+              <label class="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs sm:text-sm font-bold text-slate-700 hover:border-navy700/50 cursor-pointer transition has-[:checked]:border-navy700 has-[:checked]:bg-blue-50/70 has-[:checked]:text-navy900">
+                <input type="radio" name="status" value="ศึกษาความรู้" class="w-4 h-4 accent-[#173473]" />
+                <span>ศึกษาความรู้</span>
+              </label>
+            </div>
+            <p id="err-status" class="hidden text-xs font-bold text-rose-600">
+              กรุณาเลือกสถานะหรือความสนใจของผู้ตอบก่อนส่งแบบสอบถามค่ะ
+            </p>
+          </fieldset>
+
+          <!-- ข้อ 2: ความชัดเจนของผลคำนวณและกราฟ 9 ธนาคาร -> calc_score -->
+          <div class="rounded-2xl bg-slate-50/80 border border-slate-200/80 p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="p3-calc_score-1" class="text-sm sm:text-base font-extrabold text-slate-900">
+                2. ความชัดเจนของผลคำนวณและกราฟ 9 ธนาคาร <span class="text-rose-600">*</span>
+              </label>
+              <span id="badge-calc_score" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-200/80 text-slate-600">
+                ยังไม่ได้ให้คะแนน (1–5)
+              </span>
+            </div>
+            <div class="flex items-center justify-between sm:justify-start gap-2 sm:gap-2.5" data-p3-rating="calc_score">
+              <button type="button" id="p3-calc_score-1" data-score="1" class="score-pill w-11 h-11 rounded-xl border border-slate-300 bg-white text-sm font-extrabold text-slate-700 hover:border-navy700 cursor-pointer">1</button>
+              <button type="button" id="p3-calc_score-2" data-score="2" class="score-pill w-11 h-11 rounded-xl border border-slate-300 bg-white text-sm font-extrabold text-slate-700 hover:border-navy700 cursor-pointer">2</button>
+              <button type="button" id="p3-calc_score-3" data-score="3" class="score-pill w-11 h-11 rounded-xl border border-slate-300 bg-white text-sm font-extrabold text-slate-700 hover:border-navy700 cursor-pointer">3</button>
+              <button type="button" id="p3-calc_score-4" data-score="4" class="score-pill w-11 h-11 rounded-xl border border-slate-300 bg-white text-sm font-extrabold text-slate-700 hover:border-navy700 cursor-pointer">4</button>
+              <button type="button" id="p3-calc_score-5" data-score="5" class="score-pill w-11 h-11 rounded-xl border border-slate-300 bg-white text-sm font-extrabold text-slate-700 hover:border-navy700 cursor-pointer">5</button>
+            </div>
+            <div class="flex justify-between text-[11px] text-slate-500 sm:max-w-[265px]">
+              <span>1 = ควรปรับปรุง</span>
+              <span>5 = ชัดเจนมาก</span>
+            </div>
+            <p id="err-calc_score" class="hidden text-xs font-bold text-rose-600">
+              กรุณาให้คะแนนความชัดเจนของผลคำนวณและกราฟ 9 ธนาคาร (1–5) ค่ะ
+            </p>
+          </div>
+
+          <!-- ข้อ 3: ความเข้าใจและประโยชน์ของหน้าเกร็ดความรู้ (รีไฟแนนซ์ vs รีเทนชั่น) -> guide_score -->
+          <div class="rounded-2xl bg-slate-50/80 border border-slate-200/80 p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="p3-guide_score-1" class="text-sm sm:text-base font-extrabold text-slate-900">
+                3. ความเข้าใจและประโยชน์ของหน้าเกร็ดความรู้ (รีไฟแนนซ์ vs รีเทนชั่น) <span class="text-rose-600">*</span>
+              </label>
+              <span id="badge-guide_score" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-200/80 text-slate-600">
+                ยังไม่ได้ให้คะแนน (1–5)
+              </span>
+            </div>
+            <div class="flex items-center justify-between sm:justify-start gap-2 sm:gap-2.5" data-p3-rating="guide_score">
+              <button type="button" id="p3-guide_score-1" data-score="1" class="score-pill w-11 h-11 rounded-xl border border-slate-300 bg-white text-sm font-extrabold text-slate-700 hover:border-navy700 cursor-pointer">1</button>
+              <button type="button" id="p3-guide_score-2" data-score="2" class="score-pill w-11 h-11 rounded-xl border border-slate-300 bg-white text-sm font-extrabold text-slate-700 hover:border-navy700 cursor-pointer">2</button>
+              <button type="button" id="p3-guide_score-3" data-score="3" class="score-pill w-11 h-11 rounded-xl border border-slate-300 bg-white text-sm font-extrabold text-slate-700 hover:border-navy700 cursor-pointer">3</button>
+              <button type="button" id="p3-guide_score-4" data-score="4" class="score-pill w-11 h-11 rounded-xl border border-slate-300 bg-white text-sm font-extrabold text-slate-700 hover:border-navy700 cursor-pointer">4</button>
+              <button type="button" id="p3-guide_score-5" data-score="5" class="score-pill w-11 h-11 rounded-xl border border-slate-300 bg-white text-sm font-extrabold text-slate-700 hover:border-navy700 cursor-pointer">5</button>
+            </div>
+            <div class="flex justify-between text-[11px] text-slate-500 sm:max-w-[265px]">
+              <span>1 = ควรปรับปรุง</span>
+              <span>5 = เข้าใจง่ายและเป็นประโยชน์มาก</span>
+            </div>
+            <p id="err-guide_score" class="hidden text-xs font-bold text-rose-600">
+              กรุณาให้คะแนนความเข้าใจและประโยชน์ของหน้าเกร็ดความรู้ (1–5) ค่ะ
+            </p>
+          </div>
+
+          <!-- ข้อ 4: ความง่ายในการใช้งานและดีไซน์ของเว็บ -> ease_score -->
+          <div class="rounded-2xl bg-slate-50/80 border border-slate-200/80 p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="p3-ease_score-1" class="text-sm sm:text-base font-extrabold text-slate-900">
+                4. ความง่ายในการใช้งานและดีไซน์ของเว็บ <span class="text-rose-600">*</span>
+              </label>
+              <span id="badge-ease_score" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-200/80 text-slate-600">
+                ยังไม่ได้ให้คะแนน (1–5)
+              </span>
+            </div>
+            <div class="flex items-center justify-between sm:justify-start gap-2 sm:gap-2.5" data-p3-rating="ease_score">
+              <button type="button" id="p3-ease_score-1" data-score="1" class="score-pill w-11 h-11 rounded-xl border border-slate-300 bg-white text-sm font-extrabold text-slate-700 hover:border-navy700 cursor-pointer">1</button>
+              <button type="button" id="p3-ease_score-2" data-score="2" class="score-pill w-11 h-11 rounded-xl border border-slate-300 bg-white text-sm font-extrabold text-slate-700 hover:border-navy700 cursor-pointer">2</button>
+              <button type="button" id="p3-ease_score-3" data-score="3" class="score-pill w-11 h-11 rounded-xl border border-slate-300 bg-white text-sm font-extrabold text-slate-700 hover:border-navy700 cursor-pointer">3</button>
+              <button type="button" id="p3-ease_score-4" data-score="4" class="score-pill w-11 h-11 rounded-xl border border-slate-300 bg-white text-sm font-extrabold text-slate-700 hover:border-navy700 cursor-pointer">4</button>
+              <button type="button" id="p3-ease_score-5" data-score="5" class="score-pill w-11 h-11 rounded-xl border border-slate-300 bg-white text-sm font-extrabold text-slate-700 hover:border-navy700 cursor-pointer">5</button>
+            </div>
+            <div class="flex justify-between text-[11px] text-slate-500 sm:max-w-[265px]">
+              <span>1 = ใช้งานยาก</span>
+              <span>5 = ใช้งานง่ายและดีไซน์สวยมาก</span>
+            </div>
+            <p id="err-ease_score" class="hidden text-xs font-bold text-rose-600">
+              กรุณาให้คะแนนความง่ายในการใช้งานและดีไซน์ของเว็บ (1–5) ค่ะ
+            </p>
+          </div>
+
+          <!-- ข้อ 5: ข้อเสนอแนะหรือสิ่งที่อยากให้เพิ่มเติม (ไม่บังคับ) -> suggestion -->
+          <div class="rounded-2xl bg-slate-50/80 border border-slate-200/80 p-4 sm:p-5 space-y-2.5">
+            <label for="surveySuggestionInput" class="block text-sm sm:text-base font-extrabold text-slate-900">
+              5. ข้อเสนอแนะหรือสิ่งที่อยากให้เพิ่มเติม <span class="text-xs font-semibold text-slate-500">(ไม่บังคับ)</span>
+            </label>
+            <textarea
+              id="surveySuggestionInput"
+              name="suggestion"
+              rows="4"
+              placeholder="พิมพ์ข้อเสนอแนะ สิ่งที่อยากให้ปรับปรุง หรือข้อมูลเพิ่มเติมสำหรับโครงงานได้เลยค่ะ..."
+              class="w-full rounded-2xl border-2 border-slate-200 focus:border-navy700 focus:ring-0 px-4 py-3 text-xs sm:text-sm text-slate-800 bg-white transition"
+            ></textarea>
+          </div>
+
+          <!-- Feedback Alert Box -->
+          <div
+            id="surveyFormAlert"
+            class="hidden rounded-2xl border px-4 py-3 text-xs sm:text-sm font-bold"
+            role="status"
+          ></div>
+
+          <!-- Submit & Reset Row -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
+            <button
+              id="clearSurveyFormBtn"
+              type="button"
+              class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs sm:text-sm transition cursor-pointer"
+            >
+              ล้างคำตอบแบบสอบถาม
+            </button>
+
+            <button
+              id="submitSurveyFormBtn"
+              type="submit"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-navy700 hover:bg-navy800 text-white font-extrabold text-xs sm:text-sm shadow-sm transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              <svg id="surveySubmitSpinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+              </svg>
+              <span id="surveySubmitBtnLabel">ส่งแบบสอบถามไปยัง Google Sheets</span>
+            </button>
+          </div>
+
+        </form>
       </section>
 
     </div>
@@ -1021,6 +1274,8 @@
     const DATE_STORAGE_KEY = 'refinance_9banks_data_updated_date_v1';
     const DEFAULT_UPDATED_DATE = '4 ธ.ค. 2569 (อ้างอิงโครงงานปีการศึกษา 2568–2569)';
     const BOOK_UPDATED_DATE = '1 ม.ค. 2569 (ตามข้อมูลในเล่มโครงงาน)';
+    const SCRIPT_URL =
+      'https://script.google.com/macros/s/AKfycby0ZetU-zePFJmusCy9j4JULVwOSSz3bZ4uaR-DwadJZRADhRwq1FHKahv9HGLoW97xww/exec';
 
     /**
      * ค่ามาตรฐานเริ่มต้นของแอป (สามารถปรับแก้หรือบันทึกเก็บไว้ใน localStorage ได้)
@@ -1220,6 +1475,19 @@
       TTB: { rates: [2.79, 2.79, 2.79], evalFee: 0, freeEval: true, fireRate: 1000, freeFire: true, freeStamp: false, freeMortgage: false },
     };
 
+    function formatMoney(num, decimals = 2) {
+      const safe = Number.isFinite(num) ? num : 0;
+      return safe.toLocaleString('en-US', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+      });
+    }
+
+    function formatInteger(num) {
+      const safe = Number.isFinite(num) ? Math.round(num) : 0;
+      return safe.toLocaleString('en-US');
+    }
+
     function normalizeBank(bank) {
       const evalFee = Number(bank.evalFee) || 0;
       const freeEval = Boolean(bank.freeEval);
@@ -1342,20 +1610,13 @@
       calcPrincipal: 1000000,
       calcPayment: 10000,
       isCustomPayment: false,
+      surveyScores: {
+        calc_score: null,
+        guide_score: null,
+        ease_score: null,
+      },
+      isSubmittingSurvey: false,
     };
-
-    function formatMoney(num, decimals = 2) {
-      const safe = Number.isFinite(num) ? num : 0;
-      return safe.toLocaleString('en-US', {
-        minimumFractionDigits: decimals,
-        maximumFractionDigits: decimals,
-      });
-    }
-
-    function formatInteger(num) {
-      const safe = Number.isFinite(num) ? Math.round(num) : 0;
-      return safe.toLocaleString('en-US');
-    }
 
     /**
      * สูตรลดต้นลดดอกรายปีตามโครงงาน (3 ปีแรก):
@@ -1451,27 +1712,39 @@
       };
     }
 
-    function renderPageNavigation() {
-      const p1View = document.getElementById('page1View');
-      const p2View = document.getElementById('page2View');
-      const nav1 = document.getElementById('navPage1Btn');
-      const nav2 = document.getElementById('navPage2Btn');
-
-      const isP1 = state.activePage === 'page1';
-      p1View.classList.toggle('hidden', !isP1);
-      p2View.classList.toggle('hidden', isP1);
-
-      nav1.className = isP1
-        ? 'flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-navy700 text-white shadow-sm'
-        : 'flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200';
-
-      nav2.className = !isP1
+    function getNavButtonClass(isActive) {
+      return isActive
         ? 'flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-navy700 text-white shadow-sm'
         : 'flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200';
     }
 
+    function renderPageNavigation() {
+      const p1View = document.getElementById('page1View');
+      const p2View = document.getElementById('page2View');
+      const p3View = document.getElementById('page3View');
+      const nav1 = document.getElementById('navPage1Btn');
+      const nav2 = document.getElementById('navPage2Btn');
+      const nav3 = document.getElementById('navPage3Btn');
+
+      const isP1 = state.activePage === 'page1';
+      const isP2 = state.activePage === 'page2';
+      const isP3 = state.activePage === 'page3';
+
+      p1View.classList.toggle('hidden', !isP1);
+      p2View.classList.toggle('hidden', !isP2);
+      p3View.classList.toggle('hidden', !isP3);
+
+      nav1.className = getNavButtonClass(isP1);
+      nav2.className = getNavButtonClass(isP2);
+      nav3.className = getNavButtonClass(isP3);
+    }
+
     function switchPage(targetPage) {
-      state.activePage = targetPage;
+      if (targetPage !== 'page1' && targetPage !== 'page2' && targetPage !== 'page3') {
+        state.activePage = 'page1';
+      } else {
+        state.activePage = targetPage;
+      }
       renderPageNavigation();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1970,6 +2243,220 @@
       }
     }
 
+    function updateSurveyScoreUI(fieldKey, selectedScore) {
+      const container = document.querySelector(`[data-p3-rating="${fieldKey}"]`);
+      const badgeEl = document.getElementById(`badge-${fieldKey}`);
+      if (!container || !badgeEl) return;
+
+      const buttons = container.querySelectorAll('button[data-score]');
+      buttons.forEach((btn) => {
+        const val = Number(btn.getAttribute('data-score'));
+        const isSelected = selectedScore !== null && val === selectedScore;
+        const isBelowOrEqual = selectedScore !== null && val <= selectedScore;
+
+        if (isSelected) {
+          btn.className =
+            'score-pill w-11 h-11 rounded-xl border border-navy700 bg-navy700 text-sm font-extrabold text-white shadow-sm cursor-pointer';
+        } else if (isBelowOrEqual) {
+          btn.className =
+            'score-pill w-11 h-11 rounded-xl border border-blue-300 bg-blue-50 text-sm font-extrabold text-navy900 hover:border-navy700 cursor-pointer';
+        } else {
+          btn.className =
+            'score-pill w-11 h-11 rounded-xl border border-slate-300 bg-white text-sm font-extrabold text-slate-700 hover:border-navy700 cursor-pointer';
+        }
+      });
+
+      if (selectedScore !== null) {
+        badgeEl.textContent = `ให้คะแนน ${selectedScore} / 5`;
+        badgeEl.className = 'text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-blue-100 text-navy700';
+      } else {
+        badgeEl.textContent = 'ยังไม่ได้ให้คะแนน (1–5)';
+        badgeEl.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-200/80 text-slate-600';
+      }
+    }
+
+    function hideSurveyAlert() {
+      const alertBox = document.getElementById('surveyFormAlert');
+      if (alertBox) {
+        alertBox.classList.add('hidden');
+        alertBox.textContent = '';
+      }
+    }
+
+    function showSurveyAlert(message, isError = true) {
+      const alertBox = document.getElementById('surveyFormAlert');
+      if (!alertBox) return;
+      alertBox.classList.remove('hidden');
+      alertBox.className = isError
+        ? 'rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs sm:text-sm font-bold text-rose-700'
+        : 'rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 text-xs sm:text-sm font-bold text-navy900';
+      alertBox.textContent = message;
+    }
+
+    function resetSurveyForm() {
+      const formEl = document.getElementById('projectSurveyForm');
+      if (formEl) {
+        formEl.reset();
+        formEl.classList.remove('hidden');
+      }
+
+      const successPanel = document.getElementById('surveySuccessPanel');
+      if (successPanel) {
+        successPanel.classList.add('hidden');
+      }
+
+      state.surveyScores.calc_score = null;
+      state.surveyScores.guide_score = null;
+      state.surveyScores.ease_score = null;
+
+      updateSurveyScoreUI('calc_score', null);
+      updateSurveyScoreUI('guide_score', null);
+      updateSurveyScoreUI('ease_score', null);
+
+      ['status', 'calc_score', 'guide_score', 'ease_score'].forEach((key) => {
+        const errEl = document.getElementById(`err-${key}`);
+        if (errEl) errEl.classList.add('hidden');
+      });
+
+      hideSurveyAlert();
+    }
+
+    function setSurveySubmittingState(isSubmitting) {
+      state.isSubmittingSurvey = isSubmitting;
+      const submitBtn = document.getElementById('submitSurveyFormBtn');
+      const clearBtn = document.getElementById('clearSurveyFormBtn');
+      const spinner = document.getElementById('surveySubmitSpinner');
+      const btnLabel = document.getElementById('surveySubmitBtnLabel');
+
+      if (submitBtn) submitBtn.disabled = isSubmitting;
+      if (clearBtn) clearBtn.disabled = isSubmitting;
+      if (spinner) spinner.classList.toggle('hidden', !isSubmitting);
+      if (btnLabel) {
+        btnLabel.textContent = isSubmitting
+          ? 'กำลังส่งข้อมูลไปยัง Google Sheets...'
+          : 'ส่งแบบสอบถามไปยัง Google Sheets';
+      }
+    }
+
+    function bindSurveyEvents() {
+      document.querySelectorAll('[data-p3-rating]').forEach((group) => {
+        const fieldKey = group.getAttribute('data-p3-rating');
+        group.querySelectorAll('button[data-score]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const scoreVal = Number(btn.getAttribute('data-score'));
+            state.surveyScores[fieldKey] = scoreVal;
+            updateSurveyScoreUI(fieldKey, scoreVal);
+            const errEl = document.getElementById(`err-${fieldKey}`);
+            if (errEl) errEl.classList.add('hidden');
+            hideSurveyAlert();
+          });
+        });
+      });
+
+      document.querySelectorAll('input[name="status"]').forEach((radio) => {
+        radio.addEventListener('change', () => {
+          const errEl = document.getElementById('err-status');
+          if (errEl) errEl.classList.add('hidden');
+          hideSurveyAlert();
+        });
+      });
+
+      document.getElementById('clearSurveyFormBtn').addEventListener('click', () => {
+        resetSurveyForm();
+      });
+
+      document.getElementById('submitAnotherResponseBtn').addEventListener('click', () => {
+        resetSurveyForm();
+        document.getElementById('projectSurveyForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      document.getElementById('backToPage1FromSurveyBtn').addEventListener('click', () => {
+        switchPage('page1');
+      });
+
+      document.getElementById('backToPage2FromSurveyBtn').addEventListener('click', () => {
+        switchPage('page2');
+      });
+
+      document.getElementById('projectSurveyForm').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (state.isSubmittingSurvey) return;
+
+        hideSurveyAlert();
+
+        const selectedStatusRadio = document.querySelector('input[name="status"]:checked');
+        const statusValue = selectedStatusRadio ? selectedStatusRadio.value : '';
+
+        let isValid = true;
+        let firstInvalidTarget = null;
+
+        const errStatus = document.getElementById('err-status');
+        if (!statusValue) {
+          if (errStatus) errStatus.classList.remove('hidden');
+          isValid = false;
+          if (!firstInvalidTarget) firstInvalidTarget = document.getElementById('statusChoiceGrid');
+        } else if (errStatus) {
+          errStatus.classList.add('hidden');
+        }
+
+        ['calc_score', 'guide_score', 'ease_score'].forEach((scoreKey) => {
+          const errEl = document.getElementById(`err-${scoreKey}`);
+          if (state.surveyScores[scoreKey] === null) {
+            if (errEl) errEl.classList.remove('hidden');
+            isValid = false;
+            if (!firstInvalidTarget) {
+              firstInvalidTarget = document.getElementById(`p3-${scoreKey}-1`);
+            }
+          } else if (errEl) {
+            errEl.classList.add('hidden');
+          }
+        });
+
+        if (!isValid) {
+          showSurveyAlert('กรุณาเลือกสถานะและให้คะแนนข้อ 2–4 (1–5) ให้ครบทุกหัวข้อก่อนส่งค่ะ', true);
+          if (firstInvalidTarget) {
+            firstInvalidTarget.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          return;
+        }
+
+        const suggestionEl = document.getElementById('surveySuggestionInput');
+        const payload = {
+          status: statusValue,
+          calc_score: state.surveyScores.calc_score,
+          guide_score: state.surveyScores.guide_score,
+          ease_score: state.surveyScores.ease_score,
+          suggestion: suggestionEl ? suggestionEl.value.trim() : '',
+        };
+
+        setSurveySubmittingState(true);
+
+        try {
+          await fetch(SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: {
+              'Content-Type': 'text/plain;charset=utf-8',
+            },
+            body: JSON.stringify(payload),
+          });
+
+          document.getElementById('projectSurveyForm').classList.add('hidden');
+          const successPanel = document.getElementById('surveySuccessPanel');
+          successPanel.classList.remove('hidden');
+          successPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } catch (err) {
+          console.error('Survey submission error:', err);
+          showSurveyAlert(
+            'ไม่สามารถส่งข้อมูลไปยัง Google Sheets ได้ชั่วคราว กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่อีกครั้งค่ะ',
+            true
+          );
+        } finally {
+          setSurveySubmittingState(false);
+        }
+      });
+    }
+
     function renderAll() {
       renderPageNavigation();
       renderDataStatusAndDateUI();
@@ -1981,7 +2468,9 @@
     function bindEvents() {
       document.getElementById('navPage1Btn').addEventListener('click', () => switchPage('page1'));
       document.getElementById('navPage2Btn').addEventListener('click', () => switchPage('page2'));
+      document.getElementById('navPage3Btn').addEventListener('click', () => switchPage('page3'));
       document.getElementById('backToPage1FromKnowledgeBtn').addEventListener('click', () => switchPage('page1'));
+      document.getElementById('goToPage3FromKnowledgeBtn').addEventListener('click', () => switchPage('page3'));
 
       const totalBtn = document.getElementById('modeTotalBtn');
       const interestBtn = document.getElementById('modeInterestBtn');
@@ -2137,6 +2626,8 @@
         renderAll();
         document.getElementById('settingsFeedbackMsg').textContent = 'โหลดค่าตามตารางในเล่มโครงงานและบันทึกลง localStorage เรียบร้อยแล้ว';
       });
+
+      bindSurveyEvents();
     }
 
     window.addEventListener('DOMContentLoaded', () => {
