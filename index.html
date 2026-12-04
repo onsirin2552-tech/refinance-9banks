@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
+    // Configure Tailwind font family and theme colors for the mathematics project
     tailwind.config = {
       theme: {
         extend: {
@@ -38,7 +39,7 @@
       overflow-x: hidden;
     }
 
-    /* Custom scrollbar for subtle polish */
+    /* Subtle custom scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -69,7 +70,7 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-slate-900">
 
-  <!-- Top Bar Notification Strip (Matching preview frame aesthetic) -->
+  <!-- Top Bar Notification Strip -->
   <div class="w-full bg-white border-b border-slate-200 px-4 py-2 text-xs sm:text-sm text-slate-600 flex items-center justify-between gap-2">
     <div class="flex items-center gap-2 truncate">
       <span class="inline-block w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
@@ -106,785 +107,897 @@
   </div>
 
   <!-- Main Container -->
-  <main class="w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-6 flex-1">
+  <main class="w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 flex-1">
 
-    <!-- แถบสรุปสถานะการเก็บข้อมูลในเครื่อง (localStorage) และวันที่อัปเดตข้อมูล -->
-    <div id="storageStatusBanner" class="rounded-2xl bg-white border border-slate-200/90 px-4 py-3 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-      <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm">
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-navy900 text-amber-300 font-extrabold text-xs">
-          <span id="storageModeDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span id="storageModeLabel">ค่าเริ่มต้นของแอป</span>
-        </span>
-
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 font-bold text-xs">
-          <span>วันที่อัปเดตข้อมูล:</span>
-          <span id="bannerDataUpdatedDate" class="font-extrabold text-navy700">-</span>
-        </span>
-
-        <span id="storageExplanationText" class="text-slate-600 text-xs sm:text-[13px] leading-relaxed">
-          ข้อมูลที่ปรับแก้จะถูกเก็บไว้ในเบราว์เซอร์ของเครื่องผู้ใช้งานแต่ละคนแยกกัน (localStorage) โดยไม่กระทบเครื่องอื่น
-        </span>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2 shrink-0">
+    <!-- Page Switcher Bar (Keeps Page 1 clean for mobile users while allowing instant jump to Page 2) -->
+    <nav aria-label="การนำทางหน้าเว็บ" class="rounded-2xl bg-white border border-slate-200/90 p-2 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
+      <div class="grid grid-cols-2 gap-2 flex-1">
         <button
-          id="openSettingsFromBannerBtn"
+          id="navPage1Btn"
           type="button"
-          class="px-3 py-1.5 rounded-xl bg-navy700 hover:bg-navy800 text-white font-bold text-xs transition cursor-pointer"
+          class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-navy700 text-white shadow-sm"
         >
-          แก้ไขอัปเดตข้อมูล
+          <span>หน้า 1 · คำนวณ &amp; กราฟ 9 ธนาคาร</span>
         </button>
         <button
-          id="resetLocalDataBannerBtn"
+          id="navPage2Btn"
           type="button"
-          class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs shadow-sm transition cursor-pointer"
+          class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200"
         >
-          ล้างข้อมูลที่ปรับแก้ในเครื่องนี้ (Reset)
+          <span>หน้า 2 · เกร็ดความรู้ (รีไฟแนนซ์ vs รีเทนชั่น)</span>
         </button>
       </div>
-    </div>
-
-    <!-- หมายเหตุแจ้งสถานะอัปเดตข้อมูลดอกเบี้ยและค่าดำเนินการ -->
-    <div class="rounded-2xl bg-amber-50/95 border border-amber-200/90 px-4 py-3 text-xs sm:text-sm text-amber-950 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 shadow-sm">
-      <div class="flex items-start gap-2.5">
-        <span class="mt-0.5 inline-flex items-center justify-center w-5 h-5 rounded-full bg-amber-400 text-slate-950 font-extrabold text-xs shrink-0">i</span>
-        <p class="leading-relaxed">
-          <span class="font-extrabold">หมายเหตุข้อมูลธนาคาร:</span> ข้อมูลดอกเบี้ยและค่าดำเนินการในเล่มโครงงานเป็นข้อมูลช่วงจัดทำเล่มและยังไม่ได้อัปเดตเรทล่าสุด คุณสามารถกดปุ่ม <strong>“ตั้งค่าข้อมูลธนาคาร”</strong> เพื่ออัปเดตดอกเบี้ยรายปี เงื่อนไขฟรีค่าธรรมเนียม และค่าใช้จ่ายเองได้ทันที (ระบบบันทึกอัตโนมัติในเบราว์เซอร์)
-        </p>
+      <div class="hidden lg:flex items-center gap-2 px-3 text-xs text-slate-500 font-medium shrink-0">
+        <span>สลับหน้าได้ทันทีโดยไม่เสียค่าที่ตั้งไว้</span>
       </div>
-      <button
-        id="openSettingsFromNoticeBtn"
-        type="button"
-        class="shrink-0 self-start sm:self-center px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs transition cursor-pointer"
-      >
-        อัปเดตข้อมูลธนาคาร
-      </button>
-    </div>
+    </nav>
 
-    <!-- 1. ส่วนหัว (Hero Banner สีน้ำเงินเข้ม) -->
-    <header class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#0b1938] via-[#13295b] to-[#1a387a] text-white shadow-darkcard border border-blue-900/50">
-      <!-- Subtle decorative glow -->
-      <div class="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-amber-400/10 blur-3xl"></div>
-      <div class="pointer-events-none absolute -bottom-24 left-1/4 w-72 h-72 rounded-full bg-sky-400/10 blur-3xl"></div>
+    <!-- ==================== หน้า 1: คำนวณ & กราฟ 9 ธนาคาร ==================== -->
+    <div id="page1View" class="space-y-6">
 
-      <div class="relative p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <!-- Left Hero Content -->
-        <div class="lg:col-span-7 space-y-3 sm:space-y-4">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-amber-300 text-xs sm:text-sm font-medium">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-            </svg>
-            <span>โครงงานคณิตศาสตร์ · บูรณาการความรู้ทางคณิตศาสตร์ไปประยุกต์ใช้</span>
-          </div>
-
-          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-snug text-white">
-            การศึกษาและเปรียบเทียบการรีไฟแนนซ์สินเชื่อบ้าน
-          </h1>
-
-          <p class="text-sm sm:text-base text-blue-100/90 leading-relaxed max-w-2xl">
-            เปรียบเทียบอัตราดอกเบี้ยและค่าดำเนินการรีไฟแนนซ์ 3 ปีแรก ของธนาคารพาณิชย์ทั้ง 9 ธนาคาร ตามเงื่อนไขวงเงินขั้นต่ำรายธนาคาร (น้อยกว่า 3,000,000 บาท) กรณีชำระค่าจดจำนอง 1%
-          </p>
-
-          <div class="pt-1 flex flex-wrap items-center gap-2 text-xs text-blue-200/80">
-            <span class="px-2.5 py-1 rounded-lg bg-white/10">อ้างอิงข้อมูลล่าสุด &amp; ปรับแก้ได้เอง</span>
-            <span class="px-2.5 py-1 rounded-lg bg-white/10">คำนวณลดต้นลดดอกรายปี (36 งวด)</span>
-            <span id="heroUpdatedDateTag" class="px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-300/30 text-amber-200 font-bold">
-              อัปเดตข้อมูล: -
-            </span>
-          </div>
-        </div>
-
-        <!-- Right Summary Box -->
-        <div class="lg:col-span-5">
-          <div class="rounded-2xl bg-[#09142c]/80 backdrop-blur-md border border-white/15 p-5 sm:p-6 shadow-inner space-y-3.5">
-            <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
-              <h2 class="text-sm sm:text-base font-bold text-amber-300 tracking-wide">
-                สรุปเงื่อนไขและตัวแปรหลัก:
-              </h2>
-              <span class="text-[11px] px-2 py-0.5 rounded-md bg-amber-400/15 text-amber-200 font-semibold">
-                9 ธนาคาร
-              </span>
-            </div>
-
-            <ul class="space-y-2.5 text-xs sm:text-sm text-blue-50">
-              <li class="flex items-start gap-2.5">
-                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>
-                <div>
-                  <span class="text-blue-200/85">ระยะเวลาคำนวณ:</span>
-                  <span class="font-bold text-white ml-1">3 ปีแรก (ลดต้นลดดอกรายปี)</span>
-                </div>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>
-                <div>
-                  <span class="text-blue-200/85">วงเงินกู้ (P):</span>
-                  <span class="font-bold text-white ml-1">ขั้นต่ำตามธนาคาร - น้อยกว่า 3 ล้านบาท</span>
-                </div>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>
-                <div>
-                  <span class="text-blue-200/85">ค่าใช้จ่ายรวม:</span>
-                  <span class="font-extrabold text-amber-300 ml-1 tracking-wide">H + 0.05%P + 1%P + E + F</span>
-                </div>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- Bottom Gold Accent Line -->
-      <div class="h-1.5 w-full bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-300"></div>
-    </header>
-
-    <!-- 2. ส่วนที่ 1: โบรชัวร์กราฟเปรียบเทียบภาพรวม 9 ธนาคาร (3 ปีแรก) -->
-    <section aria-labelledby="section1-title" class="rounded-3xl bg-white shadow-card border border-slate-200/80 p-4 sm:p-6 lg:p-8 space-y-6">
-      <!-- Section Header -->
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-100 pb-5">
-        <div class="space-y-1">
-          <div class="flex items-center gap-2.5">
-            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-navy700 text-white text-sm font-extrabold shadow-sm">
-              1
-            </span>
-            <h2 id="section1-title" class="text-lg sm:text-xl lg:text-2xl font-extrabold text-slate-900">
-              โบรชัวร์กราฟเปรียบเทียบภาพรวม 9 ธนาคาร (3 ปีแรก)
-            </h2>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-500 pl-0 sm:pl-9.5">
-            สำรวจความแตกต่างของดอกเบี้ยและค่าดำเนินการแต่ละธนาคารก่อนตัดสินใจ ·
-            <span class="text-navy700 font-semibold">คลิกที่แท่งกราฟเพื่อดูเงื่อนไขเฉพาะตัวของธนาคารนั้น</span>
-          </p>
-        </div>
-
-        <!-- Mode & Base Principal Controls -->
-        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
-          <!-- Mode Toggle -->
-          <div class="inline-flex rounded-2xl bg-slate-100 p-1 border border-slate-200/80" role="group" aria-label="โหมดการแสดงผลกราฟ">
-            <button
-              id="modeTotalBtn"
-              type="button"
-              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-navy700 text-white shadow-sm"
-            >
-              ค่าใช้จ่ายรีไฟแนนซ์รวม 3 ปี
-            </button>
-            <button
-              id="modeInterestBtn"
-              type="button"
-              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:text-slate-900"
-            >
-              ดอกเบี้ยรวม 3 ปี (H)
-            </button>
-          </div>
-
-          <!-- Base Principal Buttons -->
-          <div class="inline-flex items-center gap-1 rounded-2xl bg-amber-50/90 border border-amber-200/90 px-2.5 py-1">
-            <span class="text-xs font-bold text-amber-900 mr-1">ฐานเงินต้น (P):</span>
-            <button
-              type="button"
-              data-preset-p="1000000"
-              class="preset-p-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer bg-amber-500 text-white shadow-sm"
-            >
-              1.0 ล้าน
-            </button>
-            <button
-              type="button"
-              data-preset-p="2000000"
-              class="preset-p-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer text-amber-900 hover:bg-amber-200/70"
-            >
-              2.0 ล้าน
-            </button>
-            <button
-              type="button"
-              data-preset-p="2800000"
-              class="preset-p-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer text-amber-900 hover:bg-amber-200/70"
-            >
-              2.8 ล้าน
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Chart + Dark Bank Summary Card Grid -->
-      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
-        <!-- Left: Stacked Bar Chart Card (7 cols) -->
-        <div class="xl:col-span-7 rounded-2xl bg-slate-50/70 border border-slate-200/80 p-4 sm:p-5 flex flex-col justify-between">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div>
-              <h3 id="chartDynamicTitle" class="text-sm sm:text-base font-extrabold text-slate-800">
-                ค่าใช้จ่ายรีไฟแนนซ์รวม 3 ปี (ฐานเงินต้น 1,000,000 บาท · ผ่อน 10,000 บ./เดือน)
-              </h3>
-              <span class="inline-block mt-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-100 text-navy700">
-                กดที่แท่งกราฟเพื่อดูเงื่อนไข
-              </span>
-            </div>
-            <div id="chartActiveBadge" class="text-xs font-bold text-slate-500 bg-white px-3 py-1.5 rounded-xl border border-slate-200">
-              กำลังเลือก: <span id="chartSelectedBankLabel" class="text-navy700">ธนาคารกรุงไทย (KTB)</span>
-            </div>
-          </div>
-
-          <!-- Chart Plot Area with Y-Axis & 9 Bars -->
-          <div class="relative bg-white rounded-2xl border border-slate-200/70 p-3 sm:p-4">
-            <!-- Floating Tooltip / Detail Popover when clicking bar -->
-            <div
-              id="barDetailBanner"
-              class="mb-3 rounded-xl bg-navy900 text-white px-3.5 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2 shadow-sm"
-            >
-              <div id="barDetailText" class="leading-relaxed">
-                คลิกแท่งกราฟใดก็ได้เพื่อดูรายละเอียดดอกเบี้ยปี 1–3 และค่าดำเนินการของธนาคารนั้น
-              </div>
-              <span class="text-amber-300 font-bold shrink-0">อัปเดตอัตโนมัติ</span>
-            </div>
-
-            <div class="flex items-stretch gap-2 sm:gap-3">
-              <!-- Y-Axis Labels -->
-              <div
-                id="yAxisContainer"
-                class="w-16 sm:w-20 shrink-0 flex flex-col justify-between text-right pr-2 text-[11px] sm:text-xs font-semibold text-slate-400 select-none"
-                style="height: 250px;"
-              >
-                <!-- Populated via JS -->
-              </div>
-
-              <!-- Bars Container (Horizontal scroll only on very narrow phones) -->
-              <div class="flex-1 overflow-x-auto pb-1">
-                <div class="min-w-[540px] sm:min-w-0">
-                  <!-- Grid lines + 9 Columns -->
-                  <div class="relative border-b border-slate-300" style="height: 250px;">
-                    <!-- Horizontal Grid Lines -->
-                    <div id="gridLinesLayer" class="absolute inset-0 flex flex-col justify-between pointer-events-none">
-                      <!-- Populated via JS -->
-                    </div>
-
-                    <!-- 9 Bar Columns -->
-                    <div id="barsContainer" class="relative z-10 h-full grid grid-cols-9 gap-1.5 sm:gap-2.5 items-end px-1">
-                      <!-- Populated via JS -->
-                    </div>
-                  </div>
-
-                  <!-- X-Axis Bank Names -->
-                  <div id="xAxisContainer" class="grid grid-cols-9 gap-1 sm:gap-2 pt-2.5 px-1">
-                    <!-- Populated via JS -->
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Legend -->
-            <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs font-semibold text-slate-600">
-              <div class="flex items-center gap-2">
-                <span class="w-3.5 h-3.5 rounded-sm bg-amber-500 inline-block"></span>
-                <span>ดอกเบี้ยรวม 3 ปี (H)</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="w-3.5 h-3.5 rounded-sm bg-slate-300 inline-block"></span>
-                <span>ค่าดำเนินการ (1%P + 0.05%P + E + F)</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Chart Footnotes -->
-          <div class="mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-[11px] sm:text-xs text-slate-500 px-1">
-            <span>* คำนวณตามสูตรลดต้นลดดอกรายปี (A = 1% ของเงินต้น/เดือน)</span>
-            <span>เรียงตามลำดับธนาคารในเล่มโครงงาน (1–9)</span>
-          </div>
-        </div>
-
-        <!-- Right: Selected Bank Dark Summary Card (5 cols) -->
-        <div class="xl:col-span-5">
-          <div class="h-full rounded-2xl bg-gradient-to-b from-[#0b1938] via-[#0e2047] to-[#09142c] text-white p-5 sm:p-6 shadow-darkcard border border-blue-900/60 flex flex-col justify-between space-y-4">
-            <div class="space-y-4">
-              <!-- Top Bank Identity + Rank Pill -->
-              <div class="flex items-start justify-between gap-3">
-                <div class="flex items-center gap-3">
-                  <div
-                    id="showcaseBankBadge"
-                    class="w-12 h-12 rounded-2xl flex items-center justify-center font-extrabold text-sm sm:text-base shadow-md shrink-0 bg-sky-500 text-white"
-                  >
-                    KTB
-                  </div>
-                  <div>
-                    <p class="text-[11px] font-medium text-blue-200/80">ข้อมูลเฉพาะของธนาคารที่เลือกดู</p>
-                    <h3 id="showcaseBankName" class="text-lg sm:text-xl font-extrabold text-white leading-tight">
-                      ธนาคารกรุงไทย (KTB)
-                    </h3>
-                  </div>
-                </div>
-
-                <span
-                  id="showcaseRankPill"
-                  class="shrink-0 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-xs font-extrabold"
-                >
-                  ประหยัดอันดับ 1 / 9
-                </span>
-              </div>
-
-              <!-- Minimum Loan Row -->
-              <div class="rounded-xl bg-white/5 border border-white/10 px-4 py-2.5 flex items-center justify-between text-xs sm:text-sm">
-                <span class="text-blue-200/85">วงเงินกู้รีไฟแนนซ์ขั้นต่ำ:</span>
-                <span id="showcaseMinLoan" class="font-extrabold text-amber-300">
-                  500,000 บาท (&lt; 3,000,000 บ.)
-                </span>
-              </div>
-
-              <!-- 3-Year Interest Rates -->
-              <div class="rounded-xl bg-white/5 border border-white/10 p-3.5 space-y-2.5">
-                <div class="flex items-center justify-between text-xs">
-                  <span class="font-bold text-blue-100">อัตราดอกเบี้ย 3 ปีแรก</span>
-                  <span id="showcaseAvgRate" class="font-extrabold text-amber-300">เฉลี่ย 2.44%/ปี</span>
-                </div>
-                <div class="grid grid-cols-3 gap-2 text-center">
-                  <div class="rounded-xl bg-[#071024]/90 border border-white/10 py-2 px-1.5">
-                    <div class="text-[11px] text-blue-200/75">ปีที่ 1 (I₁)</div>
-                    <div id="showcaseRate1" class="text-sm sm:text-base font-extrabold text-white mt-0.5">1.33%</div>
-                  </div>
-                  <div class="rounded-xl bg-[#071024]/90 border border-white/10 py-2 px-1.5">
-                    <div class="text-[11px] text-blue-200/75">ปีที่ 2 (I₂)</div>
-                    <div id="showcaseRate2" class="text-sm sm:text-base font-extrabold text-white mt-0.5">2.58%</div>
-                  </div>
-                  <div class="rounded-xl bg-[#071024]/90 border border-white/10 py-2 px-1.5">
-                    <div class="text-[11px] text-blue-200/75">ปีที่ 3 (I₃)</div>
-                    <div id="showcaseRate3" class="text-sm sm:text-base font-extrabold text-white mt-0.5">3.41%</div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Bank Processing Fee Conditions -->
-              <div class="rounded-xl bg-white/5 border border-white/10 p-3.5 space-y-2 text-xs sm:text-[13px]">
-                <div class="font-bold text-blue-100 border-b border-white/10 pb-1.5">
-                  เงื่อนไขค่าดำเนินการของธนาคาร:
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-blue-200/85">· ค่าประเมินหลักทรัพย์ (E):</span>
-                  <span id="showcaseEvalFee" class="font-bold text-emerald-300 text-right">ฟรี (0 บาท)</span>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-blue-200/85">· ค่าประกันอัคคีภัย 3 ปี (F):</span>
-                  <span id="showcaseFireFee" class="font-bold text-white text-right">1,000 บ./ล้าน/ปี (3 ปี)</span>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-blue-200/85">· ค่าอากรแสตมป์ (0.05%P):</span>
-                  <span id="showcaseStampFee" class="font-bold text-white text-right">0.05% ของเงินกู้</span>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-blue-200/85">· ค่าจดจำนอง (1%P):</span>
-                  <span id="showcaseMortgageFee" class="font-bold text-amber-300 text-right">1% ของเงินกู้</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Bottom Total + CTA Button -->
-            <div class="space-y-3 pt-1">
-              <div class="rounded-xl bg-[#071024] border border-amber-400/30 px-4 py-3 flex items-center justify-between gap-3">
-                <div class="text-xs space-y-0.5">
-                  <div class="text-blue-200/80">ค่าใช้จ่ายรีไฟแนนซ์รวม 3 ปี</div>
-                  <div id="showcaseSubInterest" class="text-amber-200/90 font-semibold">
-                    ดอกเบี้ยรวม 63,502.58 บ.
-                  </div>
-                </div>
-                <div id="showcaseTotalCost" class="text-xl sm:text-2xl font-extrabold text-amber-400 text-right">
-                  77,002.58 บ.
-                </div>
-              </div>
-
-              <button
-                id="jumpToCalculatorBtn"
-                type="button"
-                class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 transition cursor-pointer flex items-center justify-center gap-2"
-              >
-                <span>เลือกคำนวณธนาคารนี้ด้านล่าง ↓</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. ส่วนที่ 2: คำนวณค่าใช้จ่ายรีไฟแนนซ์ 3 ปี ตามสูตรโครงงาน -->
-    <section id="calculatorSection" aria-labelledby="section2-title" class="rounded-3xl bg-white shadow-card border border-slate-200/80 p-4 sm:p-6 lg:p-8 space-y-6">
-      <!-- Section Header -->
-      <div class="border-b border-slate-100 pb-4 space-y-1">
-        <div class="flex items-center gap-2.5">
-          <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-navy700 text-white text-sm font-extrabold shadow-sm">
-            2
+      <!-- แถบสรุปสถานะการเก็บข้อมูลในเครื่อง (localStorage) และวันที่อัปเดตข้อมูล -->
+      <div id="storageStatusBanner" class="rounded-2xl bg-white border border-slate-200/90 px-4 py-3 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-navy900 text-amber-300 font-extrabold text-xs">
+            <span id="storageModeDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="storageModeLabel">ค่าเริ่มต้นของแอป</span>
           </span>
-          <h2 id="section2-title" class="text-lg sm:text-xl lg:text-2xl font-extrabold text-slate-900">
-            คำนวณค่าใช้จ่ายรีไฟแนนซ์ 3 ปี ตามสูตรโครงงาน
-          </h2>
-        </div>
-        <p class="text-xs sm:text-sm text-slate-500 pl-0 sm:pl-9.5">
-          เลือกธนาคารจากทั้ง 9 ธนาคาร ระบุเงินต้นคงเหลือ (P) และยอดผ่อนต่อเดือน (A) ระบบจะตรวจสอบวงเงินขั้นต่ำและคำนวณตามสูตรของโครงงานทันที
-        </p>
-      </div>
 
-      <!-- 2-Column Calculator Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-        <!-- Left Column: Inputs (5 cols) -->
-        <div class="lg:col-span-5 space-y-5">
-          <!-- Step 1: Select Bank (1-9) -->
-          <div class="space-y-2.5">
-            <label class="block text-sm font-extrabold text-slate-800">
-              1. เลือกธนาคารที่ต้องการคำนวณ (9 ธนาคารตามเล่มโครงงาน)
-            </label>
-            <div id="bankSelectorList" class="space-y-2">
-              <!-- Populated via JS -->
-            </div>
-          </div>
-
-          <!-- Step 2: Principal P -->
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <label for="principalInput" class="text-sm font-extrabold text-slate-800">
-                2. เงินต้นคงเหลือ (P) (บาท)
-              </label>
-              <span id="bankMinBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-navy700 border border-blue-200">
-                ขั้นต่ำ: 500,000 บ.
-              </span>
-            </div>
-
-            <div class="relative flex items-center">
-              <input
-                id="principalInput"
-                type="number"
-                min="0"
-                step="10000"
-                value="1000000"
-                class="w-full rounded-2xl border-2 border-slate-200 focus:border-navy700 focus:ring-0 px-4 py-3 text-lg font-extrabold text-slate-900 bg-white pr-14 transition"
-              />
-              <span class="absolute right-4 text-sm font-bold text-slate-400">บาท</span>
-            </div>
-
-            <!-- Quick Principal Buttons -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
-              <button
-                type="button"
-                data-quick-p="500000"
-                class="quick-p-btn py-2 px-2 rounded-xl border border-slate-200 hover:border-navy700 hover:bg-blue-50/60 text-xs font-bold text-slate-700 transition cursor-pointer"
-              >
-                500,000
-              </button>
-              <button
-                type="button"
-                data-quick-p="1000000"
-                class="quick-p-btn py-2 px-2 rounded-xl border border-navy700 bg-blue-50 text-xs font-extrabold text-navy700 transition cursor-pointer"
-              >
-                1,000,000
-              </button>
-              <button
-                type="button"
-                data-quick-p="2000000"
-                class="quick-p-btn py-2 px-2 rounded-xl border border-slate-200 hover:border-navy700 hover:bg-blue-50/60 text-xs font-bold text-slate-700 transition cursor-pointer"
-              >
-                2,000,000
-              </button>
-              <button
-                type="button"
-                data-quick-p="2900000"
-                class="quick-p-btn py-2 px-2 rounded-xl border border-slate-200 hover:border-navy700 hover:bg-blue-50/60 text-xs font-bold text-slate-700 transition cursor-pointer"
-              >
-                2,900,000
-              </button>
-            </div>
-          </div>
-
-          <!-- Step 3: Monthly Payment A -->
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <label for="paymentInput" class="text-sm font-extrabold text-slate-800">
-                3. ยอดผ่อนชำระต่อเดือน (A) (บาท)
-              </label>
-              <button
-                id="resetStandardPaymentBtn"
-                type="button"
-                class="text-xs font-bold text-navy700 hover:text-amber-600 underline underline-offset-2 transition cursor-pointer"
-              >
-                ตั้งค่ามาตรฐาน (1% ของเงินต้น)
-              </button>
-            </div>
-
-            <div class="relative flex items-center">
-              <input
-                id="paymentInput"
-                type="number"
-                min="0"
-                step="500"
-                value="10000"
-                class="w-full rounded-2xl border-2 border-slate-200 focus:border-navy700 focus:ring-0 px-4 py-3 text-lg font-extrabold text-slate-900 bg-white pr-20 transition"
-              />
-              <span class="absolute right-4 text-xs sm:text-sm font-bold text-slate-400">บาท/เดือน</span>
-            </div>
-
-            <p class="text-[11px] sm:text-xs text-slate-500 leading-relaxed">
-              * ระบบตั้งค่าเริ่มต้นให้ A = 1% ของเงินต้นคงเหลืออัตโนมัติ (เช่น เงินต้น 1,000,000 ผ่อน 10,000 บ./เดือน) และสามารถปรับแก้เองได้
-            </p>
-          </div>
-
-          <!-- Status Box (Green when eligible, Amber/Red warning when out of range) -->
-          <div
-            id="eligibilityStatusBox"
-            class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 flex items-start gap-3 text-emerald-900"
-          >
-            <div id="eligibilityIcon" class="w-6 h-6 rounded-lg bg-emerald-500 text-white flex items-center justify-center shrink-0 mt-0.5 font-extrabold text-xs">
-              ✓
-            </div>
-            <p id="eligibilityText" class="text-xs sm:text-sm font-semibold leading-relaxed">
-              เข้าเงื่อนไข ธนาคารกรุงไทย (KTB) (วงเงินขั้นต่ำ 500,000 บ. และน้อยกว่า 3 ล้านบาท) คำนวณตามสูตรลดต้นลดดอก 3 ปีเรียบร้อย
-            </p>
-          </div>
-        </div>
-
-        <!-- Right Column: Dark Formula Result Card (7 cols) -->
-        <div class="lg:col-span-7">
-          <div class="rounded-3xl bg-gradient-to-b from-[#0b1938] via-[#0d1f45] to-[#081228] text-white p-5 sm:p-7 shadow-darkcard border border-blue-900/60 space-y-5">
-            <!-- Header Row -->
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-white/10 pb-3.5">
-              <div>
-                <p class="text-xs text-blue-200/75 font-medium">ผลการคำนวณตามสูตรโครงงาน</p>
-                <h3 id="calcBankTitle" class="text-xl sm:text-2xl font-extrabold text-white">
-                  ธนาคารกรุงไทย (KTB)
-                </h3>
-              </div>
-
-              <div class="text-left sm:text-right space-y-1">
-                <div class="text-[11px] text-blue-200/75">อันดับความประหยัด (จาก 9 ธนาคาร)</div>
-                <span
-                  id="calcRankBadge"
-                  class="inline-block px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-xs font-extrabold"
-                >
-                  ประหยัดอันดับ 1 จาก 9 ธนาคารที่กู้วงเงินนี้ได้
-                </span>
-              </div>
-            </div>
-
-            <!-- Hero Total Cost Box -->
-            <div class="rounded-2xl bg-[#060e20]/90 border border-amber-400/35 p-4 sm:p-5 space-y-3">
-              <div class="text-xs sm:text-sm font-semibold text-amber-200/90">
-                ค่าใช้จ่ายในการรีไฟแนนซ์ 3 ปีทั้งหมด
-                <span class="text-amber-300 font-bold">(H + 0.05%P + 1%P + E + F)</span>
-              </div>
-
-              <div class="flex items-baseline gap-2">
-                <span id="calcGrandTotal" class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-amber-400 tracking-tight">
-                  77,002.58
-                </span>
-                <span class="text-base sm:text-lg font-bold text-amber-200/90">บาท</span>
-              </div>
-
-              <div class="pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-                <div class="text-blue-100">
-                  · ดอกเบี้ยรวม 3 ปี (H):
-                  <span id="calcTotalInterestSub" class="font-extrabold text-white">63,502.58 บาท</span>
-                </div>
-                <div class="text-emerald-300 font-semibold">
-                  · ค่าดำเนินการรวม 3 ปี:
-                  <span id="calcTotalFeesSub" class="font-extrabold">13,500.00 บาท</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 1. รายละเอียดดอกเบี้ยลดต้นลดดอก 3 ปีแรก (H = H1 + H2 + H3) -->
-            <div class="space-y-2.5">
-              <h4 class="text-xs sm:text-sm font-bold text-blue-100">
-                1. รายละเอียดดอกเบี้ยลดต้นลดดอก 3 ปีแรก (H = H₁ + H₂ + H₃)
-              </h4>
-
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <!-- Year 1 -->
-                <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5 space-y-1">
-                  <div class="flex items-center justify-between text-xs">
-                    <span class="font-bold text-blue-200">ปีที่ 1 (H₁)</span>
-                    <span id="y1RateLabel" class="font-extrabold text-sky-300">1.33%</span>
-                  </div>
-                  <div id="y1InterestVal" class="text-base sm:text-lg font-extrabold text-white">
-                    13,300.00 บ.
-                  </div>
-                  <div id="y1BaseVal" class="text-[11px] text-blue-200/70">
-                    ฐานต้น: 1,000,000 บ.
-                  </div>
-                </div>
-
-                <!-- Year 2 -->
-                <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5 space-y-1">
-                  <div class="flex items-center justify-between text-xs">
-                    <span class="font-bold text-blue-200">ปีที่ 2 (H₂)</span>
-                    <span id="y2RateLabel" class="font-extrabold text-sky-300">2.58%</span>
-                  </div>
-                  <div id="y2InterestVal" class="text-base sm:text-lg font-extrabold text-white">
-                    23,047.14 บ.
-                  </div>
-                  <div id="y2BaseVal" class="text-[11px] text-blue-200/70">
-                    ฐานต้น: 893,300 บ.
-                  </div>
-                </div>
-
-                <!-- Year 3 -->
-                <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5 space-y-1">
-                  <div class="flex items-center justify-between text-xs">
-                    <span class="font-bold text-blue-200">ปีที่ 3 (H₃)</span>
-                    <span id="y3RateLabel" class="font-extrabold text-sky-300">3.41%</span>
-                  </div>
-                  <div id="y3InterestVal" class="text-base sm:text-lg font-extrabold text-white">
-                    27,155.44 บ.
-                  </div>
-                  <div id="y3BaseVal" class="text-[11px] text-blue-200/70">
-                    ฐานต้น: 796,347 บ.
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 2. รายละเอียดค่าดำเนินการเฉพาะของธนาคารที่เลือก -->
-            <div class="space-y-2.5">
-              <h4 class="text-xs sm:text-sm font-bold text-blue-100">
-                2. รายละเอียดค่าดำเนินการเฉพาะของธนาคารที่เลือก
-              </h4>
-
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                <div class="rounded-2xl bg-white/5 border border-white/10 p-3 space-y-1">
-                  <div class="text-[11px] text-blue-200/80 leading-tight">ค่าจดจำนอง (1%P)</div>
-                  <div id="feeMortgageVal" class="text-sm sm:text-base font-extrabold text-amber-300">
-                    10,000.00 บ.
-                  </div>
-                </div>
-
-                <div class="rounded-2xl bg-white/5 border border-white/10 p-3 space-y-1">
-                  <div class="text-[11px] text-blue-200/80 leading-tight">ค่าอากรแสตมป์ (0.05%P)</div>
-                  <div id="feeStampVal" class="text-sm sm:text-base font-extrabold text-white">
-                    500.00 บ.
-                  </div>
-                </div>
-
-                <div class="rounded-2xl bg-white/5 border border-white/10 p-3 space-y-1">
-                  <div class="text-[11px] text-blue-200/80 leading-tight">ค่าประเมิน (E)</div>
-                  <div id="feeEvalVal" class="text-sm sm:text-base font-extrabold text-emerald-300">
-                    0.00 บ. (ฟรี)
-                  </div>
-                </div>
-
-                <div class="rounded-2xl bg-white/5 border border-white/10 p-3 space-y-1">
-                  <div class="text-[11px] text-blue-200/80 leading-tight">ประกันอัคคีภัย (F)</div>
-                  <div id="feeFireVal" class="text-sm sm:text-base font-extrabold text-white">
-                    3,000.00 บ.
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Formula Substitution Box -->
-            <div class="rounded-2xl bg-[#060e20]/85 border border-white/10 p-3.5 sm:p-4 space-y-1.5">
-              <div class="flex items-center gap-2 text-xs font-extrabold text-amber-300">
-                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                </svg>
-                <span>การแทนค่าในสูตรคณิตศาสตร์ของโครงงาน:</span>
-              </div>
-              <p id="formulaSubstitutionText" class="text-xs sm:text-[13px] text-blue-100 font-mono leading-relaxed break-words">
-                ค่าใช้จ่ายรวม = 63,502.58 (H) + 500.00 (อากร) + 10,000.00 (จดจำนอง 1%) + 0.00 (ประเมิน E) + 3,000.00 (อัคคีภัย F) = 77,002.58 บาท
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- แผงตั้งค่าข้อมูลธนาคาร (ปรับแก้ไขดอกเบี้ยและค่าดำเนินการของแต่ละธนาคารได้ทันที) -->
-    <section id="bankSettingsPanel" class="hidden rounded-3xl bg-white shadow-card border-2 border-navy700/20 p-4 sm:p-6 lg:p-8 space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-4">
-        <div>
-          <span class="inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 mb-1">
-            แผงจัดการ/อัปเดตข้อมูลดอกเบี้ยและค่าใช้จ่ายรายธนาคาร (บันทึกอัตโนมัติใน localStorage)
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 font-bold text-xs">
+            <span>วันที่อัปเดตข้อมูล:</span>
+            <span id="bannerDataUpdatedDate" class="font-extrabold text-navy700">-</span>
           </span>
-          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">
-            ปรับแก้ดอกเบี้ยปีที่ 1–3, วงเงินขั้นต่ำ, ค่าใช้จ่าย (E, F) และสวิตช์ฟรีค่าธรรมเนียมทั้ง 9 ธนาคาร
-          </h3>
-          <p class="text-xs sm:text-sm text-slate-500">
-            * หมายเหตุ: ข้อมูลในเล่มโครงงานเป็นข้อมูลช่วงจัดทำเล่มและยังไม่ได้อัปเดตเรทล่าสุด คุณสามารถปรับแก้ตัวเลขและเงื่อนไขฟรีของแต่ละธนาคารได้ทันที
-          </p>
+
+          <span id="storageExplanationText" class="text-slate-600 text-xs sm:text-[13px] leading-relaxed">
+            ข้อมูลที่ปรับแก้จะถูกเก็บไว้ในเบราว์เซอร์ของเครื่องผู้ใช้งานแต่ละคนแยกกัน (localStorage) โดยไม่กระทบเครื่องอื่น
+          </span>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
           <button
-            id="loadBookPresetBtn"
+            id="openSettingsFromBannerBtn"
             type="button"
-            class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-navy700 font-bold text-xs transition cursor-pointer"
+            class="px-3 py-1.5 rounded-xl bg-navy700 hover:bg-navy800 text-white font-bold text-xs transition cursor-pointer"
           >
-            โหลดค่าตามเล่มโครงงาน
+            แก้ไขอัปเดตข้อมูล
           </button>
           <button
-            id="clearSavedOverridesBtn"
+            id="resetLocalDataBannerBtn"
             type="button"
-            class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs shadow-sm transition cursor-pointer"
+            class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs shadow-sm transition cursor-pointer"
           >
             ล้างข้อมูลที่ปรับแก้ในเครื่องนี้ (Reset)
           </button>
-          <button
-            id="closeSettingsBtn"
-            type="button"
-            class="px-3.5 py-2 rounded-xl bg-navy700 hover:bg-navy800 text-white font-bold text-xs transition cursor-pointer"
-          >
-            ซ่อนแผงตั้งค่า
-          </button>
         </div>
       </div>
 
-      <!-- ช่องระบุและแก้ไข "วันที่อัปเดตข้อมูล" ในแผงตั้งค่า -->
-      <div class="rounded-2xl bg-slate-50 border border-slate-200/90 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div class="space-y-0.5">
-          <label for="dataUpdatedDateInput" class="block text-xs sm:text-sm font-extrabold text-slate-800">
-            วันที่อัปเดตข้อมูล (แสดงบนป้ายสถานะของหน้าเว็บและบันทึกใน localStorage ของเครื่องนี้)
-          </label>
-          <p class="text-[11px] sm:text-xs text-slate-500">
-            สามารถพิมพ์วันที่ตามต้องการ (เช่น 4 ธ.ค. 2569 หรือ 1 ม.ค. 2569) หรือกดปุ่มใช้วันที่ปัจจุบันได้ทันที
+      <!-- หมายเหตุแจ้งสถานะอัปเดตข้อมูลดอกเบี้ยและค่าดำเนินการ -->
+      <div class="rounded-2xl bg-amber-50/95 border border-amber-200/90 px-4 py-3 text-xs sm:text-sm text-amber-950 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 shadow-sm">
+        <div class="flex items-start gap-2.5">
+          <span class="mt-0.5 inline-flex items-center justify-center w-5 h-5 rounded-full bg-amber-400 text-slate-950 font-extrabold text-xs shrink-0">i</span>
+          <p class="leading-relaxed">
+            <span class="font-extrabold">หมายเหตุข้อมูลธนาคาร:</span> ข้อมูลดอกเบี้ยและค่าดำเนินการในเล่มโครงงานเป็นข้อมูลช่วงจัดทำเล่มและยังไม่ได้อัปเดตเรทล่าสุด คุณสามารถกดปุ่ม <strong>“ตั้งค่าข้อมูลธนาคาร”</strong> เพื่ออัปเดตดอกเบี้ยรายปี เงื่อนไขฟรีค่าธรรมเนียม และค่าใช้จ่ายเองได้ทันที (ระบบบันทึกอัตโนมัติในเบราว์เซอร์)
           </p>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <input
-            id="dataUpdatedDateInput"
-            type="text"
-            placeholder="เช่น 4 ธ.ค. 2569"
-            class="w-full sm:w-56 rounded-xl border-2 border-slate-300 focus:border-navy700 focus:ring-0 px-3 py-2 text-xs sm:text-sm font-bold text-slate-900 bg-white"
-          />
-          <button
-            id="useTodayDateBtn"
-            type="button"
-            class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold text-xs transition cursor-pointer"
-          >
-            ใช้วันที่ปัจจุบัน
-          </button>
-        </div>
-      </div>
-
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse min-w-[1040px] text-xs sm:text-sm">
-          <thead>
-            <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
-              <th class="py-2.5 px-3 font-bold">ลำดับ / ธนาคาร</th>
-              <th class="py-2.5 px-3 font-bold">ขั้นต่ำ (บาท)</th>
-              <th class="py-2.5 px-3 font-bold">ปีที่ 1 (%)</th>
-              <th class="py-2.5 px-3 font-bold">ปีที่ 2 (%)</th>
-              <th class="py-2.5 px-3 font-bold">ปีที่ 3 (%)</th>
-              <th class="py-2.5 px-3 font-bold">ค่าประเมิน E (บาท)</th>
-              <th class="py-2.5 px-3 font-bold">อัคคีภัย F/ล้าน/ปี (บ.)</th>
-              <th class="py-2.5 px-3 font-bold">สวิตช์ยกเว้น/ฟรีค่าธรรมเนียม</th>
-            </tr>
-          </thead>
-          <tbody id="bankSettingsTableBody" class="divide-y divide-slate-100">
-            <!-- Populated via JS -->
-          </tbody>
-        </table>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-        <div id="settingsFeedbackMsg" class="text-xs font-bold text-emerald-700"></div>
         <button
-          id="saveSettingsBtn"
+          id="openSettingsFromNoticeBtn"
           type="button"
-          class="px-5 py-2.5 rounded-xl bg-navy700 hover:bg-navy800 text-white font-extrabold text-xs sm:text-sm shadow-sm transition cursor-pointer"
+          class="shrink-0 self-start sm:self-center px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs transition cursor-pointer"
         >
-          บันทึกและคำนวณใหม่ทั้งหมด
+          อัปเดตข้อมูลธนาคาร
         </button>
       </div>
-    </section>
+
+      <!-- 1. ส่วนหัว (Hero Banner สีน้ำเงินเข้ม) -->
+      <header class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#0b1938] via-[#13295b] to-[#1a387a] text-white shadow-darkcard border border-blue-900/50">
+        <div class="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-amber-400/10 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 left-1/4 w-72 h-72 rounded-full bg-sky-400/10 blur-3xl"></div>
+
+        <div class="relative p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-3 sm:space-y-4">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-amber-300 text-xs sm:text-sm font-medium">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              </svg>
+              <span>โครงงานคณิตศาสตร์ · บูรณาการความรู้ทางคณิตศาสตร์ไปประยุกต์ใช้</span>
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-snug text-white">
+              การศึกษาและเปรียบเทียบการรีไฟแนนซ์สินเชื่อบ้าน
+            </h1>
+
+            <p class="text-sm sm:text-base text-blue-100/90 leading-relaxed max-w-2xl">
+              เปรียบเทียบอัตราดอกเบี้ยและค่าดำเนินการรีไฟแนนซ์ 3 ปีแรก ของธนาคารพาณิชย์ทั้ง 9 ธนาคาร ตามเงื่อนไขวงเงินขั้นต่ำรายธนาคาร (น้อยกว่า 3,000,000 บาท) กรณีชำระค่าจดจำนอง 1%
+            </p>
+
+            <div class="pt-1 flex flex-wrap items-center gap-2 text-xs text-blue-200/80">
+              <span class="px-2.5 py-1 rounded-lg bg-white/10">อ้างอิงข้อมูลล่าสุด &amp; ปรับแก้ได้เอง</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/10">คำนวณลดต้นลดดอกรายปี (36 งวด)</span>
+              <span id="heroUpdatedDateTag" class="px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-300/30 text-amber-200 font-bold">
+                อัปเดตข้อมูล: -
+              </span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-[#09142c]/80 backdrop-blur-md border border-white/15 p-5 sm:p-6 shadow-inner space-y-3.5">
+              <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+                <h2 class="text-sm sm:text-base font-bold text-amber-300 tracking-wide">
+                  สรุปเงื่อนไขและตัวแปรหลัก:
+                </h2>
+                <span class="text-[11px] px-2 py-0.5 rounded-md bg-amber-400/15 text-amber-200 font-semibold">
+                  9 ธนาคาร
+                </span>
+              </div>
+
+              <ul class="space-y-2.5 text-xs sm:text-sm text-blue-50">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>
+                  <div>
+                    <span class="text-blue-200/85">ระยะเวลาคำนวณ:</span>
+                    <span class="font-bold text-white ml-1">3 ปีแรก (ลดต้นลดดอกรายปี)</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>
+                  <div>
+                    <span class="text-blue-200/85">วงเงินกู้ (P):</span>
+                    <span class="font-bold text-white ml-1">ขั้นต่ำตามธนาคาร - น้อยกว่า 3 ล้านบาท</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>
+                  <div>
+                    <span class="text-blue-200/85">ค่าใช้จ่ายรวม:</span>
+                    <span class="font-extrabold text-amber-300 ml-1 tracking-wide">H + 0.05%P + 1%P + E + F</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="h-1.5 w-full bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-300"></div>
+      </header>
+
+      <!-- 2. ส่วนที่ 1: โบรชัวร์กราฟเปรียบเทียบภาพรวม 9 ธนาคาร (3 ปีแรก) -->
+      <section aria-labelledby="section1-title" class="rounded-3xl bg-white shadow-card border border-slate-200/80 p-4 sm:p-6 lg:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-100 pb-5">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-navy700 text-white text-sm font-extrabold shadow-sm">
+                1
+              </span>
+              <h2 id="section1-title" class="text-lg sm:text-xl lg:text-2xl font-extrabold text-slate-900">
+                โบรชัวร์กราฟเปรียบเทียบภาพรวม 9 ธนาคาร (3 ปีแรก)
+              </h2>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 pl-0 sm:pl-9.5">
+              สำรวจความแตกต่างของดอกเบี้ยและค่าดำเนินการแต่ละธนาคารก่อนตัดสินใจ ·
+              <span class="text-navy700 font-semibold">คลิกที่แท่งกราฟเพื่อดูเงื่อนไขเฉพาะตัวของธนาคารนั้น</span>
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <div class="inline-flex rounded-2xl bg-slate-100 p-1 border border-slate-200/80" role="group" aria-label="โหมดการแสดงผลกราฟ">
+              <button
+                id="modeTotalBtn"
+                type="button"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-navy700 text-white shadow-sm"
+              >
+                ค่าใช้จ่ายรีไฟแนนซ์รวม 3 ปี
+              </button>
+              <button
+                id="modeInterestBtn"
+                type="button"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:text-slate-900"
+              >
+                ดอกเบี้ยรวม 3 ปี (H)
+              </button>
+            </div>
+
+            <div class="inline-flex items-center gap-1 rounded-2xl bg-amber-50/90 border border-amber-200/90 px-2.5 py-1">
+              <span class="text-xs font-bold text-amber-900 mr-1">ฐานเงินต้น (P):</span>
+              <button
+                type="button"
+                data-preset-p="1000000"
+                class="preset-p-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer bg-amber-500 text-white shadow-sm"
+              >
+                1.0 ล้าน
+              </button>
+              <button
+                type="button"
+                data-preset-p="2000000"
+                class="preset-p-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer text-amber-900 hover:bg-amber-200/70"
+              >
+                2.0 ล้าน
+              </button>
+              <button
+                type="button"
+                data-preset-p="2800000"
+                class="preset-p-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer text-amber-900 hover:bg-amber-200/70"
+              >
+                2.8 ล้าน
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+          <div class="xl:col-span-7 rounded-2xl bg-slate-50/70 border border-slate-200/80 p-4 sm:p-5 flex flex-col justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 id="chartDynamicTitle" class="text-sm sm:text-base font-extrabold text-slate-800">
+                  ค่าใช้จ่ายรีไฟแนนซ์รวม 3 ปี (ฐานเงินต้น 1,000,000 บาท · ผ่อน 10,000 บ./เดือน)
+                </h3>
+                <span class="inline-block mt-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-100 text-navy700">
+                  กดที่แท่งกราฟเพื่อดูเงื่อนไข
+                </span>
+              </div>
+              <div id="chartActiveBadge" class="text-xs font-bold text-slate-500 bg-white px-3 py-1.5 rounded-xl border border-slate-200">
+                กำลังเลือก: <span id="chartSelectedBankLabel" class="text-navy700">ธนาคารกรุงไทย (KTB)</span>
+              </div>
+            </div>
+
+            <div class="relative bg-white rounded-2xl border border-slate-200/70 p-3 sm:p-4">
+              <div
+                id="barDetailBanner"
+                class="mb-3 rounded-xl bg-navy900 text-white px-3.5 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2 shadow-sm"
+              >
+                <div id="barDetailText" class="leading-relaxed">
+                  คลิกแท่งกราฟใดก็ได้เพื่อดูรายละเอียดดอกเบี้ยปี 1–3 และค่าดำเนินการของธนาคารนั้น
+                </div>
+                <span class="text-amber-300 font-bold shrink-0">อัปเดตอัตโนมัติ</span>
+              </div>
+
+              <div class="flex items-stretch gap-2 sm:gap-3">
+                <div
+                  id="yAxisContainer"
+                  class="w-16 sm:w-20 shrink-0 flex flex-col justify-between text-right pr-2 text-[11px] sm:text-xs font-semibold text-slate-400 select-none"
+                  style="height: 250px;"
+                ></div>
+
+                <div class="flex-1 overflow-x-auto pb-1">
+                  <div class="min-w-[540px] sm:min-w-0">
+                    <div class="relative border-b border-slate-300" style="height: 250px;">
+                      <div id="gridLinesLayer" class="absolute inset-0 flex flex-col justify-between pointer-events-none"></div>
+                      <div id="barsContainer" class="relative z-10 h-full grid grid-cols-9 gap-1.5 sm:gap-2.5 items-end px-1"></div>
+                    </div>
+                    <div id="xAxisContainer" class="grid grid-cols-9 gap-1 sm:gap-2 pt-2.5 px-1"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs font-semibold text-slate-600">
+                <div class="flex items-center gap-2">
+                  <span class="w-3.5 h-3.5 rounded-sm bg-amber-500 inline-block"></span>
+                  <span>ดอกเบี้ยรวม 3 ปี (H)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-3.5 h-3.5 rounded-sm bg-slate-300 inline-block"></span>
+                  <span>ค่าดำเนินการ (1%P + 0.05%P + E + F)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-[11px] sm:text-xs text-slate-500 px-1">
+              <span>* คำนวณตามสูตรลดต้นลดดอกรายปี (A = 1% ของเงินต้น/เดือน)</span>
+              <span>เรียงตามลำดับธนาคารในเล่มโครงงาน (1–9)</span>
+            </div>
+          </div>
+
+          <div class="xl:col-span-5">
+            <div class="h-full rounded-2xl bg-gradient-to-b from-[#0b1938] via-[#0e2047] to-[#09142c] text-white p-5 sm:p-6 shadow-darkcard border border-blue-900/60 flex flex-col justify-between space-y-4">
+              <div class="space-y-4">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <div
+                      id="showcaseBankBadge"
+                      class="w-12 h-12 rounded-2xl flex items-center justify-center font-extrabold text-sm sm:text-base shadow-md shrink-0 bg-sky-500 text-white"
+                    >
+                      KTB
+                    </div>
+                    <div>
+                      <p class="text-[11px] font-medium text-blue-200/80">ข้อมูลเฉพาะของธนาคารที่เลือกดู</p>
+                      <h3 id="showcaseBankName" class="text-lg sm:text-xl font-extrabold text-white leading-tight">
+                        ธนาคารกรุงไทย (KTB)
+                      </h3>
+                    </div>
+                  </div>
+
+                  <span
+                    id="showcaseRankPill"
+                    class="shrink-0 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-xs font-extrabold"
+                  >
+                    ประหยัดอันดับ 1 / 9
+                  </span>
+                </div>
+
+                <div class="rounded-xl bg-white/5 border border-white/10 px-4 py-2.5 flex items-center justify-between text-xs sm:text-sm">
+                  <span class="text-blue-200/85">วงเงินกู้รีไฟแนนซ์ขั้นต่ำ:</span>
+                  <span id="showcaseMinLoan" class="font-extrabold text-amber-300">
+                    500,000 บาท (&lt; 3,000,000 บ.)
+                  </span>
+                </div>
+
+                <div class="rounded-xl bg-white/5 border border-white/10 p-3.5 space-y-2.5">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-bold text-blue-100">อัตราดอกเบี้ย 3 ปีแรก</span>
+                    <span id="showcaseAvgRate" class="font-extrabold text-amber-300">เฉลี่ย 2.44%/ปี</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2 text-center">
+                    <div class="rounded-xl bg-[#071024]/90 border border-white/10 py-2 px-1.5">
+                      <div class="text-[11px] text-blue-200/75">ปีที่ 1 (I₁)</div>
+                      <div id="showcaseRate1" class="text-sm sm:text-base font-extrabold text-white mt-0.5">1.33%</div>
+                    </div>
+                    <div class="rounded-xl bg-[#071024]/90 border border-white/10 py-2 px-1.5">
+                      <div class="text-[11px] text-blue-200/75">ปีที่ 2 (I₂)</div>
+                      <div id="showcaseRate2" class="text-sm sm:text-base font-extrabold text-white mt-0.5">2.58%</div>
+                    </div>
+                    <div class="rounded-xl bg-[#071024]/90 border border-white/10 py-2 px-1.5">
+                      <div class="text-[11px] text-blue-200/75">ปีที่ 3 (I₃)</div>
+                      <div id="showcaseRate3" class="text-sm sm:text-base font-extrabold text-white mt-0.5">3.41%</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="rounded-xl bg-white/5 border border-white/10 p-3.5 space-y-2 text-xs sm:text-[13px]">
+                  <div class="font-bold text-blue-100 border-b border-white/10 pb-1.5">
+                    เงื่อนไขค่าดำเนินการของธนาคาร:
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-blue-200/85">· ค่าประเมินหลักทรัพย์ (E):</span>
+                    <span id="showcaseEvalFee" class="font-bold text-emerald-300 text-right">ฟรี (0 บาท)</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-blue-200/85">· ค่าประกันอัคคีภัย 3 ปี (F):</span>
+                    <span id="showcaseFireFee" class="font-bold text-white text-right">1,000 บ./ล้าน/ปี (3 ปี)</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-blue-200/85">· ค่าอากรแสตมป์ (0.05%P):</span>
+                    <span id="showcaseStampFee" class="font-bold text-white text-right">0.05% ของเงินกู้</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-blue-200/85">· ค่าจดจำนอง (1%P):</span>
+                    <span id="showcaseMortgageFee" class="font-bold text-amber-300 text-right">1% ของเงินกู้</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-3 pt-1">
+                <div class="rounded-xl bg-[#071024] border border-amber-400/30 px-4 py-3 flex items-center justify-between gap-3">
+                  <div class="text-xs space-y-0.5">
+                    <div class="text-blue-200/80">ค่าใช้จ่ายรีไฟแนนซ์รวม 3 ปี</div>
+                    <div id="showcaseSubInterest" class="text-amber-200/90 font-semibold">
+                      ดอกเบี้ยรวม 63,502.58 บ.
+                    </div>
+                  </div>
+                  <div id="showcaseTotalCost" class="text-xl sm:text-2xl font-extrabold text-amber-400 text-right">
+                    77,002.58 บ.
+                  </div>
+                </div>
+
+                <button
+                  id="jumpToCalculatorBtn"
+                  type="button"
+                  class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 transition cursor-pointer flex items-center justify-center gap-2"
+                >
+                  <span>เลือกคำนวณธนาคารนี้ด้านล่าง ↓</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. ส่วนที่ 2: คำนวณค่าใช้จ่ายรีไฟแนนซ์ 3 ปี ตามสูตรโครงงาน -->
+      <section id="calculatorSection" aria-labelledby="section2-title" class="rounded-3xl bg-white shadow-card border border-slate-200/80 p-4 sm:p-6 lg:p-8 space-y-6">
+        <div class="border-b border-slate-100 pb-4 space-y-1">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-navy700 text-white text-sm font-extrabold shadow-sm">
+              2
+            </span>
+            <h2 id="section2-title" class="text-lg sm:text-xl lg:text-2xl font-extrabold text-slate-900">
+              คำนวณค่าใช้จ่ายรีไฟแนนซ์ 3 ปี ตามสูตรโครงงาน
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 pl-0 sm:pl-9.5">
+            เลือกธนาคารจากทั้ง 9 ธนาคาร ระบุเงินต้นคงเหลือ (P) และยอดผ่อนต่อเดือน (A) ระบบจะตรวจสอบวงเงินขั้นต่ำและคำนวณตามสูตรของโครงงานทันที
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5 space-y-5">
+            <div class="space-y-2.5">
+              <label class="block text-sm font-extrabold text-slate-800">
+                1. เลือกธนาคารที่ต้องการคำนวณ (9 ธนาคารตามเล่มโครงงาน)
+              </label>
+              <div id="bankSelectorList" class="space-y-2"></div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label for="principalInput" class="text-sm font-extrabold text-slate-800">
+                  2. เงินต้นคงเหลือ (P) (บาท)
+                </label>
+                <span id="bankMinBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-navy700 border border-blue-200">
+                  ขั้นต่ำ: 500,000 บ.
+                </span>
+              </div>
+
+              <div class="relative flex items-center">
+                <input
+                  id="principalInput"
+                  type="number"
+                  min="0"
+                  step="10000"
+                  value="1000000"
+                  class="w-full rounded-2xl border-2 border-slate-200 focus:border-navy700 focus:ring-0 px-4 py-3 text-lg font-extrabold text-slate-900 bg-white pr-14 transition"
+                />
+                <span class="absolute right-4 text-sm font-bold text-slate-400">บาท</span>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                <button type="button" data-quick-p="500000" class="quick-p-btn py-2 px-2 rounded-xl border border-slate-200 hover:border-navy700 hover:bg-blue-50/60 text-xs font-bold text-slate-700 transition cursor-pointer">
+                  500,000
+                </button>
+                <button type="button" data-quick-p="1000000" class="quick-p-btn py-2 px-2 rounded-xl border border-navy700 bg-blue-50 text-xs font-extrabold text-navy700 transition cursor-pointer">
+                  1,000,000
+                </button>
+                <button type="button" data-quick-p="2000000" class="quick-p-btn py-2 px-2 rounded-xl border border-slate-200 hover:border-navy700 hover:bg-blue-50/60 text-xs font-bold text-slate-700 transition cursor-pointer">
+                  2,000,000
+                </button>
+                <button type="button" data-quick-p="2900000" class="quick-p-btn py-2 px-2 rounded-xl border border-slate-200 hover:border-navy700 hover:bg-blue-50/60 text-xs font-bold text-slate-700 transition cursor-pointer">
+                  2,900,000
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label for="paymentInput" class="text-sm font-extrabold text-slate-800">
+                  3. ยอดผ่อนชำระต่อเดือน (A) (บาท)
+                </label>
+                <button
+                  id="resetStandardPaymentBtn"
+                  type="button"
+                  class="text-xs font-bold text-navy700 hover:text-amber-600 underline underline-offset-2 transition cursor-pointer"
+                >
+                  ตั้งค่ามาตรฐาน (1% ของเงินต้น)
+                </button>
+              </div>
+
+              <div class="relative flex items-center">
+                <input
+                  id="paymentInput"
+                  type="number"
+                  min="0"
+                  step="500"
+                  value="10000"
+                  class="w-full rounded-2xl border-2 border-slate-200 focus:border-navy700 focus:ring-0 px-4 py-3 text-lg font-extrabold text-slate-900 bg-white pr-20 transition"
+                />
+                <span class="absolute right-4 text-xs sm:text-sm font-bold text-slate-400">บาท/เดือน</span>
+              </div>
+
+              <p class="text-[11px] sm:text-xs text-slate-500 leading-relaxed">
+                * ระบบตั้งค่าเริ่มต้นให้ A = 1% ของเงินต้นคงเหลืออัตโนมัติ (เช่น เงินต้น 1,000,000 ผ่อน 10,000 บ./เดือน) และสามารถปรับแก้เองได้
+              </p>
+            </div>
+
+            <div
+              id="eligibilityStatusBox"
+              class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 flex items-start gap-3 text-emerald-900"
+            >
+              <div id="eligibilityIcon" class="w-6 h-6 rounded-lg bg-emerald-500 text-white flex items-center justify-center shrink-0 mt-0.5 font-extrabold text-xs">
+                ✓
+              </div>
+              <p id="eligibilityText" class="text-xs sm:text-sm font-semibold leading-relaxed">
+                เข้าเงื่อนไข ธนาคารกรุงไทย (KTB) (วงเงินขั้นต่ำ 500,000 บ. และน้อยกว่า 3 ล้านบาท) คำนวณตามสูตรลดต้นลดดอก 3 ปีเรียบร้อย
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="rounded-3xl bg-gradient-to-b from-[#0b1938] via-[#0d1f45] to-[#081228] text-white p-5 sm:p-7 shadow-darkcard border border-blue-900/60 space-y-5">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-white/10 pb-3.5">
+                <div>
+                  <p class="text-xs text-blue-200/75 font-medium">ผลการคำนวณตามสูตรโครงงาน</p>
+                  <h3 id="calcBankTitle" class="text-xl sm:text-2xl font-extrabold text-white">
+                    ธนาคารกรุงไทย (KTB)
+                  </h3>
+                </div>
+
+                <div class="text-left sm:text-right space-y-1">
+                  <div class="text-[11px] text-blue-200/75">อันดับความประหยัด (จาก 9 ธนาคาร)</div>
+                  <span
+                    id="calcRankBadge"
+                    class="inline-block px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-xs font-extrabold"
+                  >
+                    ประหยัดอันดับ 1 จาก 9 ธนาคารที่กู้วงเงินนี้ได้
+                  </span>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-[#060e20]/90 border border-amber-400/35 p-4 sm:p-5 space-y-3">
+                <div class="text-xs sm:text-sm font-semibold text-amber-200/90">
+                  ค่าใช้จ่ายในการรีไฟแนนซ์ 3 ปีทั้งหมด
+                  <span class="text-amber-300 font-bold">(H + 0.05%P + 1%P + E + F)</span>
+                </div>
+
+                <div class="flex items-baseline gap-2">
+                  <span id="calcGrandTotal" class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-amber-400 tracking-tight">
+                    77,002.58
+                  </span>
+                  <span class="text-base sm:text-lg font-bold text-amber-200/90">บาท</span>
+                </div>
+
+                <div class="pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                  <div class="text-blue-100">
+                    · ดอกเบี้ยรวม 3 ปี (H):
+                    <span id="calcTotalInterestSub" class="font-extrabold text-white">63,502.58 บาท</span>
+                  </div>
+                  <div class="text-emerald-300 font-semibold">
+                    · ค่าดำเนินการรวม 3 ปี:
+                    <span id="calcTotalFeesSub" class="font-extrabold">13,500.00 บาท</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-2.5">
+                <h4 class="text-xs sm:text-sm font-bold text-blue-100">
+                  1. รายละเอียดดอกเบี้ยลดต้นลดดอก 3 ปีแรก (H = H₁ + H₂ + H₃)
+                </h4>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5 space-y-1">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="font-bold text-blue-200">ปีที่ 1 (H₁)</span>
+                      <span id="y1RateLabel" class="font-extrabold text-sky-300">1.33%</span>
+                    </div>
+                    <div id="y1InterestVal" class="text-base sm:text-lg font-extrabold text-white">13,300.00 บ.</div>
+                    <div id="y1BaseVal" class="text-[11px] text-blue-200/70">ฐานต้น: 1,000,000 บ.</div>
+                  </div>
+
+                  <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5 space-y-1">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="font-bold text-blue-200">ปีที่ 2 (H₂)</span>
+                      <span id="y2RateLabel" class="font-extrabold text-sky-300">2.58%</span>
+                    </div>
+                    <div id="y2InterestVal" class="text-base sm:text-lg font-extrabold text-white">23,047.14 บ.</div>
+                    <div id="y2BaseVal" class="text-[11px] text-blue-200/70">ฐานต้น: 893,300 บ.</div>
+                  </div>
+
+                  <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5 space-y-1">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="font-bold text-blue-200">ปีที่ 3 (H₃)</span>
+                      <span id="y3RateLabel" class="font-extrabold text-sky-300">3.41%</span>
+                    </div>
+                    <div id="y3InterestVal" class="text-base sm:text-lg font-extrabold text-white">27,155.44 บ.</div>
+                    <div id="y3BaseVal" class="text-[11px] text-blue-200/70">ฐานต้น: 796,347 บ.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-2.5">
+                <h4 class="text-xs sm:text-sm font-bold text-blue-100">
+                  2. รายละเอียดค่าดำเนินการเฉพาะของธนาคารที่เลือก
+                </h4>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <div class="rounded-2xl bg-white/5 border border-white/10 p-3 space-y-1">
+                    <div class="text-[11px] text-blue-200/80 leading-tight">ค่าจดจำนอง (1%P)</div>
+                    <div id="feeMortgageVal" class="text-sm sm:text-base font-extrabold text-amber-300">10,000.00 บ.</div>
+                  </div>
+                  <div class="rounded-2xl bg-white/5 border border-white/10 p-3 space-y-1">
+                    <div class="text-[11px] text-blue-200/80 leading-tight">ค่าอากรแสตมป์ (0.05%P)</div>
+                    <div id="feeStampVal" class="text-sm sm:text-base font-extrabold text-white">500.00 บ.</div>
+                  </div>
+                  <div class="rounded-2xl bg-white/5 border border-white/10 p-3 space-y-1">
+                    <div class="text-[11px] text-blue-200/80 leading-tight">ค่าประเมิน (E)</div>
+                    <div id="feeEvalVal" class="text-sm sm:text-base font-extrabold text-emerald-300">0.00 บ. (ฟรี)</div>
+                  </div>
+                  <div class="rounded-2xl bg-white/5 border border-white/10 p-3 space-y-1">
+                    <div class="text-[11px] text-blue-200/80 leading-tight">ประกันอัคคีภัย (F)</div>
+                    <div id="feeFireVal" class="text-sm sm:text-base font-extrabold text-white">3,000.00 บ.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-[#060e20]/85 border border-white/10 p-3.5 sm:p-4 space-y-1.5">
+                <div class="flex items-center gap-2 text-xs font-extrabold text-amber-300">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                  </svg>
+                  <span>การแทนค่าในสูตรคณิตศาสตร์ของโครงงาน:</span>
+                </div>
+                <p id="formulaSubstitutionText" class="text-xs sm:text-[13px] text-blue-100 font-mono leading-relaxed break-words">
+                  ค่าใช้จ่ายรวม = 63,502.58 (H) + 500.00 (อากร) + 10,000.00 (จดจำนอง 1%) + 0.00 (ประเมิน E) + 3,000.00 (อัคคีภัย F) = 77,002.58 บาท
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- แผงตั้งค่าข้อมูลธนาคาร (ปรับแก้ไขดอกเบี้ยและค่าดำเนินการของแต่ละธนาคารได้ทันที) -->
+      <section id="bankSettingsPanel" class="hidden rounded-3xl bg-white shadow-card border-2 border-navy700/20 p-4 sm:p-6 lg:p-8 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 mb-1">
+              แผงจัดการ/อัปเดตข้อมูลดอกเบี้ยและค่าใช้จ่ายรายธนาคาร (บันทึกอัตโนมัติใน localStorage)
+            </span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">
+              ปรับแก้ดอกเบี้ยปีที่ 1–3, วงเงินขั้นต่ำ, ค่าใช้จ่าย (E, F) และสวิตช์ฟรีค่าธรรมเนียมทั้ง 9 ธนาคาร
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500">
+              * หมายเหตุ: ข้อมูลในเล่มโครงงานเป็นข้อมูลช่วงจัดทำเล่มและยังไม่ได้อัปเดตเรทล่าสุด คุณสามารถปรับแก้ตัวเลขและเงื่อนไขฟรีของแต่ละธนาคารได้ทันที
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="loadBookPresetBtn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-navy700 font-bold text-xs transition cursor-pointer"
+            >
+              โหลดค่าตามเล่มโครงงาน
+            </button>
+            <button
+              id="clearSavedOverridesBtn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs shadow-sm transition cursor-pointer"
+            >
+              ล้างข้อมูลที่ปรับแก้ในเครื่องนี้ (Reset)
+            </button>
+            <button
+              id="closeSettingsBtn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl bg-navy700 hover:bg-navy800 text-white font-bold text-xs transition cursor-pointer"
+            >
+              ซ่อนแผงตั้งค่า
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-slate-50 border border-slate-200/90 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="space-y-0.5">
+            <label for="dataUpdatedDateInput" class="block text-xs sm:text-sm font-extrabold text-slate-800">
+              วันที่อัปเดตข้อมูล (แสดงบนป้ายสถานะของหน้าเว็บและบันทึกใน localStorage ของเครื่องนี้)
+            </label>
+            <p class="text-[11px] sm:text-xs text-slate-500">
+              สามารถพิมพ์วันที่ตามต้องการ (เช่น 4 ธ.ค. 2569 หรือ 1 ม.ค. 2569) หรือกดปุ่มใช้วันที่ปัจจุบันได้ทันที
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input
+              id="dataUpdatedDateInput"
+              type="text"
+              placeholder="เช่น 4 ธ.ค. 2569"
+              class="w-full sm:w-56 rounded-xl border-2 border-slate-300 focus:border-navy700 focus:ring-0 px-3 py-2 text-xs sm:text-sm font-bold text-slate-900 bg-white"
+            />
+            <button
+              id="useTodayDateBtn"
+              type="button"
+              class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold text-xs transition cursor-pointer"
+            >
+              ใช้วันที่ปัจจุบัน
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[1040px] text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                <th class="py-2.5 px-3 font-bold">ลำดับ / ธนาคาร</th>
+                <th class="py-2.5 px-3 font-bold">ขั้นต่ำ (บาท)</th>
+                <th class="py-2.5 px-3 font-bold">ปีที่ 1 (%)</th>
+                <th class="py-2.5 px-3 font-bold">ปีที่ 2 (%)</th>
+                <th class="py-2.5 px-3 font-bold">ปีที่ 3 (%)</th>
+                <th class="py-2.5 px-3 font-bold">ค่าประเมิน E (บาท)</th>
+                <th class="py-2.5 px-3 font-bold">อัคคีภัย F/ล้าน/ปี (บ.)</th>
+                <th class="py-2.5 px-3 font-bold">สวิตช์ยกเว้น/ฟรีค่าธรรมเนียม</th>
+              </tr>
+            </thead>
+            <tbody id="bankSettingsTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <div id="settingsFeedbackMsg" class="text-xs font-bold text-emerald-700"></div>
+          <button
+            id="saveSettingsBtn"
+            type="button"
+            class="px-5 py-2.5 rounded-xl bg-navy700 hover:bg-navy800 text-white font-extrabold text-xs sm:text-sm shadow-sm transition cursor-pointer"
+          >
+            บันทึกและคำนวณใหม่ทั้งหมด
+          </button>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ==================== หน้า 2: เกร็ดความรู้ (รีไฟแนนซ์ vs รีเทนชั่น) ==================== -->
+    <div id="page2View" class="hidden space-y-6">
+
+      <!-- Page 2 Hero Header -->
+      <header class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#0b1938] via-[#13295b] to-[#1a387a] text-white shadow-darkcard border border-blue-900/50 p-5 sm:p-8">
+        <div class="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full bg-amber-400/10 blur-3xl"></div>
+        <div class="relative space-y-3 max-w-4xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-amber-300 text-xs sm:text-sm font-bold">
+            <span>หน้า 2 · เกร็ดความรู้ประกอบโครงงานคณิตศาสตร์</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-snug">
+            การรีไฟแนนซ์ (Refinance) vs การรีเทนชั่น (Retention) ต่างกันอย่างไร และควรเลือกแบบไหน?
+          </h2>
+          <p class="text-xs sm:text-base text-blue-100/90 leading-relaxed">
+            เมื่อผ่อนสินเชื่อบ้านครบระยะโปรโมชันช่วง 3 ปีแรก อัตราดอกเบี้ยมักปรับเป็นลอยตัว (MRR ลบส่วนลดน้อยลง) ผู้กู้จึงมักเปรียบเทียบระหว่างการย้ายไปธนาคารใหม่ (รีไฟแนนซ์) กับการขอลดดอกเบี้ยกับธนาคารเดิม (รีเทนชั่น) เพื่อลดภาระดอกเบี้ยรวม
+          </p>
+        </div>
+        <div class="h-1.5 w-full bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-300 mt-6 -mx-5 sm:-mx-8" style="width: calc(100% + 4rem);"></div>
+      </header>
+
+      <!-- Two-Column Detailed Comparison Cards -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Refinance Card -->
+        <div class="rounded-3xl bg-white shadow-card border border-slate-200/80 p-5 sm:p-6 space-y-4">
+          <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3.5">
+            <div>
+              <span class="inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-blue-100 text-navy700 mb-1">
+                ย้ายไปขอสินเชื่อกับธนาคารใหม่
+              </span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">
+                1. การรีไฟแนนซ์ (Refinance)
+              </h3>
+            </div>
+            <span class="shrink-0 text-xs font-bold px-3 py-1 rounded-xl bg-amber-50 text-amber-900 border border-amber-200">
+              มีค่าใช้จ่ายเริ่มต้น
+            </span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            คือการนำวงเงินกู้บ้านไปปิดยอดหนี้เดิมกับธนาคารเก่า แล้วทำสัญญาเงินกู้ใหม่กับ <strong>ธนาคารอื่น</strong> ที่เสนออัตราดอกเบี้ยจูงใจในช่วง 3 ปีแรก
+          </p>
+
+          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <li class="flex items-start gap-2">
+              <span class="text-navy700 font-extrabold mt-0.5">•</span>
+              <span><strong>ข้อดี:</strong> สามารถเปรียบเทียบเรทดอกเบี้ยได้หลายธนาคาร (เช่น ทั้ง 9 ธนาคารในโครงงานนี้) และบางแห่งมีโปรโมชันฟรีบางค่าธรรมเนียม</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-navy700 font-extrabold mt-0.5">•</span>
+              <span><strong>ข้อควรพิจารณา:</strong> มีค่าดำเนินการตามสูตรโครงงาน เช่น ค่าจดจำนอง (1% ของเงินกู้ หากไม่เข้าเกณฑ์ยกเว้น) ค่าอากรแสตมป์ (0.05%) ค่าประเมินหลักทรัพย์ และค่าประกันอัคคีภัย รวมถึงต้องเตรียมเอกสารและนัดทำนิติกรรมไถ่ถอน-จดจำนองใหม่</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Retention Card -->
+        <div class="rounded-3xl bg-white shadow-card border border-slate-200/80 p-5 sm:p-6 space-y-4">
+          <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3.5">
+            <div>
+              <span class="inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 mb-1">
+                เจรจาขอลดดอกเบี้ยกับธนาคารเดิม
+              </span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">
+                2. การรีเทนชั่น (Retention)
+              </h3>
+            </div>
+            <span class="shrink-0 text-xs font-bold px-3 py-1 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200">
+              ขั้นตอนสั้น ประหยัดค่าธรรมเนียม
+            </span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            คือการยื่นเรื่องขอลดอัตราดอกเบี้ยกับ <strong>ธนาคารเดิม</strong> ที่ผ่อนอยู่ปัจจุบัน เมื่อครบกำหนดระยะเวลาดอกเบี้ยพิเศษ (ส่วนใหญ่ทุก 3 ปี) โดยไม่ต้องย้ายไปธนาคารใหม่
+          </p>
+
+          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-600 font-extrabold mt-0.5">•</span>
+              <span><strong>ข้อดี:</strong> ไม่ต้องเสียค่าจดจำนองใหม่ ไม่ต้องประเมินหลักทรัพย์ซ้ำ (หรือมีค่าธรรมเนียมต่ำกว่ามาก) ประหยัดเวลาและเอกสาร</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-600 font-extrabold mt-0.5">•</span>
+              <span><strong>ข้อควรพิจารณา:</strong> อัตราดอกเบี้ยที่ธนาคารเดิมเสนออาจไม่ต่ำเท่าบางโปรโมชันของธนาคารใหม่ จึงควรนำข้อเสนอรีเทนชั่นมาเปรียบเทียบกับค่าใช้จ่ายรีไฟแนนซ์รวม 3 ปีก่อนตัดสินใจ</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Side-by-Side Comparison Table -->
+      <section class="rounded-3xl bg-white shadow-card border border-slate-200/80 p-5 sm:p-6 lg:p-8 space-y-4">
+        <div class="border-b border-slate-100 pb-3">
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">
+            สรุปความแตกต่างระหว่างรีไฟแนนซ์และรีเทนชั่น
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500">
+            เปรียบเทียบปัจจัยหลักที่ส่งผลต่อต้นทุนและขั้นตอนของผู้กู้
+          </p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[640px] text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 text-slate-700 border-b border-slate-200">
+                <th class="py-3 px-4 font-extrabold">หัวข้อเปรียบเทียบ</th>
+                <th class="py-3 px-4 font-extrabold text-navy700">รีไฟแนนซ์ (Refinance)</th>
+                <th class="py-3 px-4 font-extrabold text-emerald-700">รีเทนชั่น (Retention)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr>
+                <td class="py-3 px-4 font-bold">ธนาคารผู้ให้กู้</td>
+                <td class="py-3 px-4">ย้ายไปธนาคารใหม่</td>
+                <td class="py-3 px-4">อยู่กับธนาคารเดิม</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold">ค่าจดจำนอง (1%) &amp; ค่าประเมิน</td>
+                <td class="py-3 px-4">อาจต้องชำระตามเงื่อนไขธนาคารและยอดเงินกู้</td>
+                <td class="py-3 px-4">ไม่ต้องจดจำนองใหม่ ค่าดำเนินการเริ่มต้นน้อยกว่า</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold">ขั้นตอนและระยะเวลา</td>
+                <td class="py-3 px-4">ยื่นเอกสารใหม่ รอพิจารณา และนัดไถ่ถอน-จดจำนอง</td>
+                <td class="py-3 px-4">ยื่นคำร้องกับธนาคารเดิม สะดวกและใช้เวลาน้อยกว่า</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold">หลักการพิจารณาความคุ้มค่า</td>
+                <td class="py-3 px-4">เทียบดอกเบี้ยประหยัด 3 ปีกับค่าใช้จ่ายรวม (H + ค่าธรรมเนียม)</td>
+                <td class="py-3 px-4">เหมาะเมื่อเงินต้นเหลือไม่มากหรือส่วนต่างดอกเบี้ยไม่สูงนัก</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Decision Guide: Which Fits Best? -->
+      <section class="rounded-3xl bg-white shadow-card border border-slate-200/80 p-5 sm:p-6 lg:p-8 space-y-5">
+        <div class="border-b border-slate-100 pb-3">
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">
+            ควรเลือกแบบไหนให้ตอบโจทย์กับสถานการณ์ของผู้กู้?
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500">
+            แนวทางเลือกใช้ให้สอดคล้องกับยอดเงินต้นคงเหลือและเงื่อนไขดอกเบี้ย
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-2xl bg-blue-50/70 border border-blue-200/80 p-4 sm:p-5 space-y-2.5">
+            <div class="font-extrabold text-navy900 text-sm sm:text-base">
+              รีไฟแนนซ์มักตอบโจทย์ เมื่อ...
+            </div>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <li>• <strong>เงินต้นคงเหลือค่อนข้างสูง:</strong> ดอกเบี้ยที่ลดลงในช่วง 3 ปีแรกมีมูลค่ามากพอที่จะชดเชยค่าดำเนินการและค่าจดจำนองได้คุ้มค่า</li>
+              <li>• <strong>ดอกเบี้ยธนาคารเดิมสูงกว่าธนาคารใหม่ชัดเจน:</strong> เมื่อนำค่าใช้จ่ายรวม 3 ปีมาเทียบกันแล้ว รีไฟแนนซ์ให้ผลลัพธ์ประหยัดกว่า</li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl bg-emerald-50/70 border border-emerald-200/80 p-4 sm:p-5 space-y-2.5">
+            <div class="font-extrabold text-emerald-950 text-sm sm:text-base">
+              รีเทนชั่นมักตอบโจทย์ เมื่อ...
+            </div>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <li>• <strong>เงินต้นคงเหลือไม่สูงมากหรือผ่อนมานาน:</strong> ฐานเงินต้นลดลงมากแล้ว ทำให้ส่วนต่างดอกเบี้ยอาจไม่คุ้มกับค่าใช้จ่ายย้ายธนาคาร</li>
+              <li>• <strong>ต้องการความสะดวกรวดเร็ว:</strong> ไม่อยากดำเนินการยื่นเอกสารใหม่หรือเดินทางไปทำนิติกรรมหลายขั้นตอน</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100">
+          <p class="text-xs sm:text-sm text-slate-500">
+            ลองกลับไปที่หน้า 1 เพื่อทดสอบตัวเลขเงินต้นและเปรียบเทียบ 9 ธนาคารตามสูตรของโครงงาน
+          </p>
+          <button
+            id="backToPage1FromKnowledgeBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-navy700 hover:bg-navy800 text-white font-extrabold text-xs sm:text-sm shadow-sm transition cursor-pointer"
+          >
+            ← กลับไปหน้า 1 (คำนวณ &amp; กราฟ)
+          </button>
+        </div>
+      </section>
+
+    </div>
 
   </main>
 
@@ -911,7 +1024,6 @@
 
     /**
      * ค่ามาตรฐานเริ่มต้นของแอป (สามารถปรับแก้หรือบันทึกเก็บไว้ใน localStorage ได้)
-     * รองรับสวิตช์ฟรีค่าธรรมเนียมทั้ง 4 รายการ: freeMortgage (1%P), freeStamp (0.05%P), freeEval (E), freeFire (F)
      */
     const APP_DEFAULT_BANKS = [
       {
@@ -1096,7 +1208,6 @@
       },
     ];
 
-    // ชุดตัวเลขตามตารางที่ 1 ในเล่ม PDF โครงงาน (หน้า 14–24)
     const BOOK_PRESET_OVERRIDES = {
       BAY: { rates: [1.79, 2.89, 3.89], evalFee: 3210, freeEval: true, fireRate: 1000, freeFire: false, freeStamp: false, freeMortgage: false },
       GHB: { rates: [2.55, 3.25, 4.20], evalFee: 2800, freeEval: false, fireRate: 1000, freeFire: false, freeStamp: false, freeMortgage: false },
@@ -1220,8 +1331,8 @@
       }
     }
 
-    // Application State
     const state = {
+      activePage: 'page1',
       banks: loadBanksFromStorage(),
       dataUpdatedDate: loadUpdatedDateFromStorage(),
       chartMode: 'total',
@@ -1233,7 +1344,6 @@
       isCustomPayment: false,
     };
 
-    // Number Formatters
     function formatMoney(num, decimals = 2) {
       const safe = Number.isFinite(num) ? num : 0;
       return safe.toLocaleString('en-US', {
@@ -1264,15 +1374,12 @@
 
       const annualPay = 12 * A;
 
-      // ปีที่ 1
       const base1 = P;
       const H1 = base1 * i1;
 
-      // ปีที่ 2
       const base2 = Math.max(0, P - (annualPay - H1));
       const H2 = base2 * i2;
 
-      // ปีที่ 3
       const base3 = Math.max(0, P - (annualPay - H1) - (annualPay - H2));
       const H3 = base3 * i3;
 
@@ -1284,7 +1391,6 @@
         { yearNumber: 3, ratePct: Number(bank.rates[2]) || 0, basePrincipal: base3, interest: H3 },
       ];
 
-      // ค่าดำเนินการตามสูตรโครงงาน: 0.05%P + 1%P + E + F (ตัดรายการที่ธนาคารยกเว้น/ฟรีออก)
       const mortgageFee = bank.freeMortgage ? 0 : P * 0.01;
       const stampFee = bank.freeStamp ? 0 : P * 0.0005;
       const evalFee = bank.freeEval ? 0 : Number(bank.evalFee) || 0;
@@ -1343,6 +1449,31 @@
         rankMap,
         eligibleCount: items.filter((it) => it.isEligible).length,
       };
+    }
+
+    function renderPageNavigation() {
+      const p1View = document.getElementById('page1View');
+      const p2View = document.getElementById('page2View');
+      const nav1 = document.getElementById('navPage1Btn');
+      const nav2 = document.getElementById('navPage2Btn');
+
+      const isP1 = state.activePage === 'page1';
+      p1View.classList.toggle('hidden', !isP1);
+      p2View.classList.toggle('hidden', isP1);
+
+      nav1.className = isP1
+        ? 'flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-navy700 text-white shadow-sm'
+        : 'flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200';
+
+      nav2.className = !isP1
+        ? 'flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-navy700 text-white shadow-sm'
+        : 'flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200';
+    }
+
+    function switchPage(targetPage) {
+      state.activePage = targetPage;
+      renderPageNavigation();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function renderBrochureChart() {
@@ -1840,6 +1971,7 @@
     }
 
     function renderAll() {
+      renderPageNavigation();
       renderDataStatusAndDateUI();
       renderBrochureChart();
       renderShowcaseCard();
@@ -1847,6 +1979,10 @@
     }
 
     function bindEvents() {
+      document.getElementById('navPage1Btn').addEventListener('click', () => switchPage('page1'));
+      document.getElementById('navPage2Btn').addEventListener('click', () => switchPage('page2'));
+      document.getElementById('backToPage1FromKnowledgeBtn').addEventListener('click', () => switchPage('page1'));
+
       const totalBtn = document.getElementById('modeTotalBtn');
       const interestBtn = document.getElementById('modeInterestBtn');
 
@@ -1932,12 +2068,14 @@
 
       const settingsPanel = document.getElementById('bankSettingsPanel');
       const openSettingsHandler = () => {
+        switchPage('page1');
         settingsPanel.classList.remove('hidden');
         renderBankSettingsTable();
         settingsPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
       };
 
       document.getElementById('toggleSettingsBtnTop').addEventListener('click', () => {
+        switchPage('page1');
         settingsPanel.classList.toggle('hidden');
         if (!settingsPanel.classList.contains('hidden')) {
           renderBankSettingsTable();
